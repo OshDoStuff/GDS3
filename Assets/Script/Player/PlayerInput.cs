@@ -3,19 +3,20 @@ using UnityEngine.InputSystem;
 
 public class PlayerInput : MonoBehaviour
 {
-    public PlayerAction actions;
+    public PlayerAction work;
+    public PlayerState what;
     public PlayerCam mouse;
     void Update()
     {
-        actions.x = 0;
-        actions.z = 0;
+        work.x = 0;
+        work.z = 0;
 
-        if (Keyboard.current.wKey.isPressed) {actions.MoveForward();}
-        if (Keyboard.current.aKey.isPressed) {actions.MoveLeft();}
-        if (Keyboard.current.dKey.isPressed) {actions.MoveRight();}
-        if (Keyboard.current.sKey.isPressed) {actions.MoveBack();}
+        if (Keyboard.current.wKey.isPressed) {work.MoveForward();}
+        if (Keyboard.current.aKey.isPressed) {work.MoveLeft();}
+        if (Keyboard.current.dKey.isPressed) {work.MoveRight();}
+        if (Keyboard.current.sKey.isPressed) {work.MoveBack();}
 
-        if (Keyboard.current.spaceKey.wasPressedThisFrame) {actions.Jump();}
+        if (Keyboard.current.spaceKey.wasPressedThisFrame) {}
 
         if(Keyboard.current.altKey.isPressed)
         {
@@ -24,6 +25,7 @@ public class PlayerInput : MonoBehaviour
             mouse.focused = true;
         }
 
-        if(Keyboard.current.xKey.wasPressedThisFrame) {actions.ExitClimb();}
+        if(Keyboard.current.xKey.wasPressedThisFrame) {}
+        if(Keyboard.current.ctrlKey.wasPressedThisFrame) {what.sprintTog();}
     }
 }

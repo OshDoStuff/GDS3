@@ -6,7 +6,6 @@ public class PlayerSensor : MonoBehaviour
     private Rigidbody rb;
     public Transform head;
     public LayerMask ground;
-    public LayerMask wall;
     
     [Header("Floor work")]
     private float groundDistance = 0.5f;

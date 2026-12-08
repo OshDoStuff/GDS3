@@ -1,19 +1,37 @@
+using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class PlayerAction : MonoBehaviour
 {
     private Rigidbody rb;
-    void Start() {rb = GetComponent<Rigidbody>();}
+    void Start() 
+    {
+        rb = GetComponent<Rigidbody>();
+        speedUpdate();    
+    }
 
     public Transform head;
     public Transform spin;
     public PlayerSensor sense;
     public PlayerAttributes numbers;
-    
-    private float moveSpeed => numbers.moveSpeed;
-    private float jump => numbers.jump;
-    private float slopeJump => numbers.slopeJump;
+    public PlayerState what;
+
+    private float moveSpeed;
+    private float walkSpeed => numbers.moveSpeed;
+    private float sprintSpeed => numbers.sprintSpeed;
+    public void speedUpdate()
+    {
+        switch(what.currentMode)
+        {
+            case PlayerState.playerMovement.NormalWalk:
+                moveSpeed = walkSpeed;
+                break;
+            case PlayerState.playerMovement.Sprint:
+                moveSpeed = sprintSpeed;
+                break;
+        }
+    }
 
     [ReadOnly]public float x;
     [ReadOnly]public float y;
@@ -24,35 +42,6 @@ public class PlayerAction : MonoBehaviour
     public void MoveRight()     {x += moveSpeed;}
     public void MoveBack()      {z -= moveSpeed;}
     
-    [ReadOnly] public int jumpCount;
-    private int maxJump => numbers.maxJump;
-    public void Jump()
-    {
-        if(jumpCount < maxJump)
-        {
-            jumpCount ++;
-            if(!sense.onSlope)
-            {
-                rb.linearVelocity = new Vector3(rb.linearVelocity.x, jump, rb.linearVelocity.z);
-            } else
-            {
-                rb.AddForce(Vector3.up*slopeJump, ForceMode.VelocityChange);
-            }
-        }
-    }
-    public void ExitClimb()
-    {
-        
-    }
-
-    void Update()
-    {
-        if(sense.isGrounded)
-        {
-            jumpCount = 0;
-        }
-    }
-
     private Vector3 moveDir = Vector3.zero;
     void FixedUpdate()
     {   
@@ -91,5 +80,11 @@ public class PlayerAction : MonoBehaviour
         float targetZ = Mathf.Lerp(rb.linearVelocity.z, moveDir.z, currentAcceleration * Time.deltaTime * timeComp);
 
         rb.linearVelocity = new Vector3(targetX, rb.linearVelocity.y, targetZ);
+
+        if(moveDir == Vector3.zero && what.currentMode == PlayerState.playerMovement.Sprint)
+        {
+            what.currentMode = what.previousMode;
+            speedUpdate();
+        }
     }
 }
