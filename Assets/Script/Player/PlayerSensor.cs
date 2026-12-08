@@ -6,15 +6,15 @@ public class PlayerSensor : MonoBehaviour
     private Rigidbody rb;
     public Transform head;
     public LayerMask ground;
-    
-    [Header("Floor work")]
     private float groundDistance = 0.5f;
+    
+    [Header("Ground Sense")]
     public Transform groundCheck;
+    public Vector3 groundNormal;
 
     [ReadOnly] public bool isGrounded;
     [ReadOnly] public bool onSlope;
 
-    public Vector3 groundNormal;
 
     void Start()
     {
@@ -40,4 +40,8 @@ public class PlayerSensor : MonoBehaviour
             onSlope = false;
         }
     }
+
+    [Header("Hands Sense")]
+    public Transform handR;
+    public Transform handL;
 }
