@@ -46,6 +46,24 @@ public class VendorAction : MonoBehaviour
         return "";
     }
 
+    public string vendorChatThankyou()
+    {
+        Speech speech = data.LoadVendorChat(sense.jobs);
+        show.SetVendorName(speech.vendorName);
+
+        if (speech != null && speech.chats != null &&
+            speech.chats.thankYou != null &&
+            speech.chats.thankYou.Length > 0)
+        {
+            int index = Random.Range(0, speech.chats.thankYou.Length);
+            string thankYou = speech.chats.thankYou[index];
+
+            show.SetDialogues(thankYou);
+            return thankYou;
+        }
+        return "";
+    }
+
     public string vendorChatGoodbye()
     {
         Speech speech = data.LoadVendorChat(sense.jobs);

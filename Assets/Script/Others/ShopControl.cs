@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using TMPro;
+using Unity.VectorGraphics;
 using UnityEditor.Rendering.Universal.ShaderGraph;
 using UnityEngine;
 using UnityEngine.UI;
@@ -53,7 +54,7 @@ public class ShopControl : MonoBehaviour
         controls.selectedGoods.SetActive(true);
         
         selectedGoodsName.text = selectedGoods.name;
-        selectedGoodsPrice.text = "$" + currentPrice.ToString("F2");
+        selectedGoodsPrice.text = "$" + currentPrice.ToString("F3");
 
         TMP_Text haggleText = haggleDescription.GetComponentInChildren<TMP_Text>();
         TMP_Text pirateText = pirateDescription.GetComponentInChildren<TMP_Text>();
@@ -72,6 +73,12 @@ public class ShopControl : MonoBehaviour
     public void BuySelectedGoods()
     {
         inventory.AddItem(selectedGoods);
+        string dialogue = whodowhat.vendorChatThankyou();
+            if (pauseRoutine != null)
+            {
+                StopCoroutine(pauseRoutine);
+            }
+            pauseRoutine = StartCoroutine(PauseAmbience(dialogue));
         print("Bought " + selectedGoods.name);
     }
 
@@ -99,13 +106,21 @@ public class ShopControl : MonoBehaviour
             vendorDiscount();
             haggleDescription.GetComponent<Button>().interactable = false;
             string dialogue = whodowhat.vendorChatHaggleSuccess();
-            StartCoroutine(PauseAmbience(dialogue));
+            if (pauseRoutine != null)
+            {
+                StopCoroutine(pauseRoutine);
+            }
+            pauseRoutine = StartCoroutine(PauseAmbience(dialogue));
             haggleText.text = "Haggle(Succeed)";
         } else 
         {   
             vendorRaise();
             string dialogue = whodowhat.vendorChatHaggleFailed();
-            StartCoroutine(PauseAmbience(dialogue));
+            if (pauseRoutine != null)
+            {
+                StopCoroutine(pauseRoutine);
+            }
+            pauseRoutine = StartCoroutine(PauseAmbience(dialogue));
             print("Haggle Failed");
         } 
     }
@@ -118,7 +133,7 @@ public class ShopControl : MonoBehaviour
             Mathf.Lerp(25f, 5f, (difficulty -1)/19f));
 
         currentPrice = selectedGoods.price*(1f - discountPercent/100f);
-        selectedGoodsPrice.text = "$" +currentPrice.ToString("F2");
+        selectedGoodsPrice.text = "$" +currentPrice.ToString("F3");
     }
 
     public void vendorRaise()
@@ -132,7 +147,7 @@ public class ShopControl : MonoBehaviour
                 Mathf.Lerp(5f, 12f, (difficulty -1) / 19f));
 
             currentPrice *= 1f + raisePercent / 100f;
-            selectedGoodsPrice.text = "$" + currentPrice.ToString("F2");
+            selectedGoodsPrice.text = "$" + currentPrice.ToString("F3");
         }
     }
     
@@ -152,13 +167,21 @@ public class ShopControl : MonoBehaviour
         {   
             goodsPirated();
             string dialogue = whodowhat.vendorChatPirateSuccess();
-            StartCoroutine(PauseAmbience(dialogue));
+            if (pauseRoutine != null)
+            {
+                StopCoroutine(pauseRoutine);
+            }
+            pauseRoutine = StartCoroutine(PauseAmbience(dialogue));
             print("Pirate Success");
         } else 
         {
             pirateCaught();
             string dialogue = whodowhat.vendorChatPirateFailed();
-            StartCoroutine(PauseAmbience(dialogue));
+            if (pauseRoutine != null)
+            {
+                StopCoroutine(pauseRoutine);
+            }
+            pauseRoutine = StartCoroutine(PauseAmbience(dialogue));
             print("Pirate Failed");
         } 
     }
@@ -182,9 +205,10 @@ public class ShopControl : MonoBehaviour
         priceMultiplier += 0.5f;
 
         currentPrice = selectedGoods.price * priceMultiplier;
-        selectedGoodsPrice.text = "$" + currentPrice.ToString("F2");
+        selectedGoodsPrice.text = "$" + currentPrice.ToString("F3");
     }
 
+    Coroutine pauseRoutine;
     IEnumerator PauseAmbience(string dialogue)
     {
         who.StopAmbience();

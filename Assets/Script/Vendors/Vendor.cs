@@ -14,12 +14,4 @@ public class Vendor : MonoBehaviour
     public bool DrinkSeller;
 
     public bool Special;
-    private string originalName;
-    void OnValidate()
-    {
-        if (string.IsNullOrEmpty(originalName) && !Special)
-        originalName = gameObject.name;
-
-        gameObject.name = Special ? "Osh" : originalName;
-    }
 }

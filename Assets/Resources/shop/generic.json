@@ -1,33 +1,17 @@
 {
-    "vendorType" : " ",
-    "vendorName" : " ",
-    "chats" : {
-        "greetings" : [
-            " ",
-            " "
-        ],
-        "ambience" : [
-            " ",
-            " "
-        ],
-        "haggleSucceed" : [
-            " ",
-            " "
-        ],
-        "haggleFailed" : [
-            " ",
-            " "
-        ],
-        "pirateSucceed" : [
-            " "
-        ],
-        "pirateFailed" : [
-            " ",
-            " "
-        ],
-        "goodbyes" : [ 
-            " ",
-            " "
-        ]
-    }
+    "vendorType" : "drink_seller",
+    "goods" : [
+        {
+            "name" : "C2",
+            "price" : 12,
+            "haggleDifficulty" : 19,
+            "pirateDifficulty" : 0
+        },
+        {
+            "name" : "Crushed Milo",
+            "price" : 20,
+            "haggleDifficulty" : 15,
+            "pirateDifficulty" : 0
+        }
+    ]
 }

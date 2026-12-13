@@ -29,6 +29,7 @@ public class Chats
 {
     public string[] greetings;
     public string[] ambience;
+    public string[] thankYou;
     public string[] haggleSucceed;
     public string[] haggleFailed;
     public string[] pirateSucceed;

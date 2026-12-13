@@ -1,0 +1,39 @@
+{
+    "vendorType": "Milk tea",
+    "vendorName": "Kim",
+    "chats": {
+        "greetings": [
+            "Well, hello there, handsome~ Looking for something sweet today? Want to try my milk tea? It's smooth, creamy, and irresistibly sweet... Just one sip, and you'll fall in love with it and me."
+        ],
+        "ambience": [
+            "Don't overthink it, sweetheart. Just follow your heart. Or maybe you need a little help from me?",
+            "Come on, handsome. Surely I haven't made choosing this difficult for you?"
+        ],
+        "thankYou" : [
+            "Thank you for your purchase, handsome. Come visit me again soon!",
+            "Thanks for stopping by, darling. Have a lovely day!",
+            "Thank you, darling~ Hope you enjoy every sip!",
+            "Thank you, handsome! Don't drink it all too quickly, okay!"
+        ],
+        "haggleSucceed": [
+            "Well, how could I say no to that handsome face?",
+            "Alllrightt...Fineeeee!"
+        ],
+        "haggleFailed": [
+            "Oh, darling. Trying to steal my heart and my money? How greedy!",
+            "No no baby! Can't do that."
+        ],
+        "pirateSucceed": [
+            "Hmm? Was something missing? Oh well, must be my imagination.",
+            "I wonder if something is missing."
+        ],
+        "pirateFailed": [
+            "Well, well... Caught red-handed, haven't we?",
+            "Trying to sneak away with my milk tea, sweetheart!?"
+        ],
+        "goodbyes": [
+            "Take care, handsome. Come back soon!",
+            "Bye-bye, darling! Stay sweet, just like my drinks!"
+        ]
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "vendorType" : "drink_seller",
+    "goods" : [
+        {
+            "name" : "C2",
+            "price" : 12,
+            "haggleDifficulty" : 19,
+            "pirateDifficulty" : 0
+        },
+        {
+            "name" : "Crushed Milo",
+            "price" : 20,
+            "haggleDifficulty" : 15,
+            "pirateDifficulty" : 0
+        }, 
+        {
+            "name": "Milk Tea: Regular",
+            "price": 25,
+            "haggleDifficulty": 9,
+            "pirateDifficulty": 0
+        },
+        {
+            "name": "Milk Tea: Full Topping",
+            "price": 30,
+            "haggleDifficulty": 7,
+            "pirateDifficulty": 0
+        },
+        {
+            "name": "Matcha Latte",
+            "price": 30,
+            "haggleDifficulty": 10,
+            "pirateDifficulty": 0
+        }
+    ]
+}
