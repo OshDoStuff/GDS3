@@ -6,10 +6,6 @@ using UnityEngine.Rendering;
 
 public class PlayerCam : MonoBehaviour
 {
-    public Transform head;
-    public Transform cam;
-    public Transform playerBody;
-
     [ReadOnly] public float sensX = 0.2f;
     [ReadOnly] public float sensY = 0.2f;
     [ReadOnly] public float maxVertAngle = 90;

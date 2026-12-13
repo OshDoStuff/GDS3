@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -13,9 +14,15 @@ public class PlayerAction : MonoBehaviour
 
     public Transform head;
     public Transform spin;
+
+    public PlayerCam look;
     public PlayerSensor sense;
     public PlayerAttributes numbers;
     public PlayerState what;
+    public VendorLoader who;
+    public VendorAction whodowhat;
+    public UIControls engage;
+    public InventoryControl bag;
 
     private float moveSpeed;
     private float walkSpeed => numbers.moveSpeed;
@@ -85,6 +92,121 @@ public class PlayerAction : MonoBehaviour
         {
             what.currentMode = what.previousMode;
             speedUpdate();
+        }
+    }
+
+    [ReadOnly] public bool InInventory = false;
+    public void openInventory()
+    {
+        InInventory = true;
+        bag.updateInventory();
+        engage.inventoryPanel.SetActive(true);
+    }
+
+    public void closeInventory()
+    {
+        InInventory = false;
+        engage.inventoryPanel.SetActive(false);
+    }
+
+    [Header("NPC")]
+
+    //-initiate interaction
+    [ReadOnly] public bool interacting = false;
+
+    //-better control of the quit function.
+    [ReadOnly] public bool shopping = false;
+    public void interact()
+    {   
+        closeInventory();
+
+        if(sense.jobs != "No")
+        {
+            VendorData vendor = who.LoadVendorWork(sense.jobs);
+
+            if(vendor != null)
+            {
+                interacting = true;
+                engage.OpenShop();
+                StartCoroutine(openShop());
+            }
+        }
+    }
+
+    IEnumerator openShop()
+    {
+        string dialogue = whodowhat.vendorChat();
+        float waitTime = Mathf.Clamp(dialogue.Length * 0.025f, 2f, 8f);
+
+        yield return new WaitForSeconds(waitTime + 1);
+
+        whodowhat.vendorSell();
+        StartAmbience();
+        engage.goodsPanel.SetActive(true);
+        shopping = true;
+    }
+    
+    IEnumerator ambientLoop()
+    {   
+        yield return new WaitForSeconds(4f);
+
+        while(shopping)
+        {
+            string dialogue = whodowhat.vendorChatAmbience();
+
+            if (dialogue != "")
+            {
+                float waitTime = Mathf.Clamp(dialogue.Length*0.025f, 2f, 8f);
+                float randomWait = Random.Range(3f, 8f);
+
+                yield return new WaitForSeconds(waitTime + randomWait);
+            } else
+            {
+                yield break;
+            }   
+        }
+    }
+
+    Coroutine ambienceRoutine;
+    public void StartAmbience()
+    {
+        ambienceRoutine = StartCoroutine(ambientLoop());
+    }
+    public void StopAmbience()
+    {
+        if (ambienceRoutine != null)
+        {
+            StopCoroutine(ambienceRoutine);
+            ambienceRoutine = null;
+        }
+    }
+
+    public void quit()
+    {
+        StopAmbience();
+        interacting = false;
+        shopping = false;
+        engage.goodsPanel.SetActive(false);
+        engage.selectedGoods.SetActive(false);
+
+        StartCoroutine(goodbyes());
+    }
+
+    IEnumerator goodbyes()
+    {
+        string dialogue = whodowhat.vendorChatGoodbye();
+        float waitTime = Mathf.Clamp(dialogue.Length * 0.025f, 2f, 8f);
+
+        yield return new WaitForSeconds(waitTime + 1);
+
+        engage.QuitShop();
+    }
+
+    void Update()
+    {
+        if(interacting)
+        {
+            look.focused = false;
         }
     }
 }

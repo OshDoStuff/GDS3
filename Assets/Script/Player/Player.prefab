@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 5461691849528271707}
   - component: {fileID: 1512364275820783252}
   - component: {fileID: 5911282383477040291}
-  m_Layer: 0
+  - component: {fileID: 5733277490851422063}
+  m_Layer: 7
   m_Name: HandL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -112,6 +113,20 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5733277490851422063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 439184027760109011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90d9ea5679fcae24fabc6e07321badbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VendorAction
+  data: {fileID: 425085674018116590}
+  sense: {fileID: 1130794850003255298}
 --- !u!1 &702419571774010609
 GameObject:
   m_ObjectHideFlags: 0
@@ -124,7 +139,8 @@ GameObject:
   - component: {fileID: 3499674997697447297}
   - component: {fileID: 7597371004001023884}
   - component: {fileID: 5350524843011951547}
-  m_Layer: 0
+  - component: {fileID: 425085674018116590}
+  m_Layer: 7
   m_Name: HandR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -224,6 +240,18 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &425085674018116590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 702419571774010609}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 745ef0d0956c3024ca46b95aa353b7a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VendorLoader
 --- !u!1 &1545190562094436244
 GameObject:
   m_ObjectHideFlags: 0
@@ -409,7 +437,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 375
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -445,7 +473,8 @@ MonoBehaviour:
   m_RequiresDepthTextureOption: 2
   m_RequiresOpaqueTextureOption: 2
   m_CameraType: 0
-  m_Cameras: []
+  m_Cameras:
+  - {fileID: 2570228604515063815}
   m_RendererIndex: -1
   m_VolumeLayerMask:
     serializedVersion: 2
@@ -633,9 +662,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c4da1c9a1ec44f4abfb725dc6185c22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCam
-  head: {fileID: 0}
-  cam: {fileID: 0}
-  playerBody: {fileID: 0}
   sensX: 0.2
   sensY: 0.2
   maxVertAngle: 90
@@ -804,12 +830,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAction
   head: {fileID: 5337197041813011049}
   spin: {fileID: 1296791975797915658}
+  look: {fileID: 3784087492725517329}
   sense: {fileID: 1130794850003255298}
   numbers: {fileID: 604037060730096089}
   what: {fileID: 8537273140731183807}
+  who: {fileID: 0}
+  whodowhat: {fileID: 0}
   x: 0
   y: 0
   z: 0
+  interacting: 0
+  shopping: 0
 --- !u!114 &604037060730096089
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -861,10 +892,17 @@ MonoBehaviour:
   ground:
     serializedVersion: 2
     m_Bits: 64
+  npc:
+    serializedVersion: 2
+    m_Bits: 0
+  whosdis: {fileID: 0}
+  jobs: No
   groundCheck: {fileID: 5476143827125229420}
+  groundNormal: {x: 0, y: 0, z: 0}
   isGrounded: 0
   onSlope: 0
-  groundNormal: {x: 0, y: 0, z: 0}
+  handR: {fileID: 0}
+  handL: {fileID: 0}
 --- !u!114 &8537273140731183807
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -952,7 +990,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 136
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0

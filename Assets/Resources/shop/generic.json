@@ -1,0 +1,33 @@
+{
+    "vendorType" : " ",
+    "vendorName" : " ",
+    "chats" : {
+        "greetings" : [
+            " ",
+            " "
+        ],
+        "ambience" : [
+            " ",
+            " "
+        ],
+        "haggleSucceed" : [
+            " ",
+            " "
+        ],
+        "haggleFailed" : [
+            " ",
+            " "
+        ],
+        "pirateSucceed" : [
+            " "
+        ],
+        "pirateFailed" : [
+            " ",
+            " "
+        ],
+        "goodbyes" : [ 
+            " ",
+            " "
+        ]
+    }
+}

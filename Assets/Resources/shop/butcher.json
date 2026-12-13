@@ -1,0 +1,11 @@
+{
+    "vendorType" : "butcher",
+    "goods" : [
+        {
+            "name" : "Pork Ribs",
+            "price" : 20,
+            "haggleDifficulty" : 8,
+            "pirateDifficulty" : 5
+        }
+    ]
+}
