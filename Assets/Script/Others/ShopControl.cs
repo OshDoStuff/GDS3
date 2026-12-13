@@ -54,7 +54,7 @@ public class ShopControl : MonoBehaviour
         controls.selectedGoods.SetActive(true);
         
         selectedGoodsName.text = selectedGoods.name;
-        selectedGoodsPrice.text = "$" + currentPrice.ToString("F3");
+        selectedGoodsPrice.text = currentPrice.ToString("F3") + "vnđ";
 
         TMP_Text haggleText = haggleDescription.GetComponentInChildren<TMP_Text>();
         TMP_Text pirateText = pirateDescription.GetComponentInChildren<TMP_Text>();
@@ -133,7 +133,7 @@ public class ShopControl : MonoBehaviour
             Mathf.Lerp(25f, 5f, (difficulty -1)/19f));
 
         currentPrice = selectedGoods.price*(1f - discountPercent/100f);
-        selectedGoodsPrice.text = "$" +currentPrice.ToString("F3");
+        selectedGoodsPrice.text = currentPrice.ToString("F3") + "vnđ";
     }
 
     public void vendorRaise()
@@ -147,7 +147,7 @@ public class ShopControl : MonoBehaviour
                 Mathf.Lerp(5f, 12f, (difficulty -1) / 19f));
 
             currentPrice *= 1f + raisePercent / 100f;
-            selectedGoodsPrice.text = "$" + currentPrice.ToString("F3");
+            selectedGoodsPrice.text = currentPrice.ToString("F3") + "vnđ";
         }
     }
     
