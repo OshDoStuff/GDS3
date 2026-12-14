@@ -1,0 +1,35 @@
+{
+  "vendorType" : "rice_seller",
+  "vendorName" : "Tzu Son",
+  "chats" : {
+    "greetings" : [
+      "Good morning, afternoon, or evening. I cannot tell the differences mate.",
+      "You buying stuff, or just looking for food mate?"
+    ],
+    "thankYou" : [
+      "That thing is useless to me anyway.",
+      "A rat already ate it."
+    ],
+    "haggleSucceed" : [
+      "Talk too much, just have it already.",
+      "I made a donation to the poor, neat."
+    ],
+    "haggleFailed" : [
+      "Just say you are poor mate.",
+      "You trying to rob me at this point mate.",
+      "Beggers cannot be choosers mate."
+    ],
+    "pirateSucceed" : [
+      "In all of my life, I never see a man robbing rice mate.",
+      "You could have just asked mate."
+    ],
+    "pirateFailed" : [
+      "I have seen a blind person robbing better than you mate.",
+      "Are you stupid mate?"
+    ],
+    "goodbyes" : [
+      "Before you leave, lemme tell you about this bundle-",
+      "Make some money then return here again mate."
+    ]
+  }
+}

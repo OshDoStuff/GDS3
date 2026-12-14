@@ -1,0 +1,29 @@
+{
+    "vendorType" : "Rice_seller",
+    "goods" : [
+        {
+            "name" : "Small rice bag",
+            "price" : 40,
+            "haggleDifficulty" : 5,
+            "pirateDifficulty" : 5
+        },
+        {
+            "name" : "Medium rice bag",
+            "price" : 70,
+            "haggleDifficulty" : 10,
+            "pirateDifficulty" : 10
+        },
+        {
+            "name" : "Large rice bag",
+            "price" : 100,
+            "haggleDifficulty" : 15,
+            "pirateDifficulty" : 15
+        },
+        {
+            "name" : "Family rice bag",
+            "price" : 200,
+            "haggleDifficulty" : 20,
+            "pirateDifficulty" : 20
+        }
+    ]
+}
