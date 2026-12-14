@@ -833,6 +833,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   cash: 0
+  budget: 700
   inventory: []
 --- !u!114 &8053645510303635957
 MonoBehaviour:
@@ -856,12 +857,16 @@ MonoBehaviour:
   whodowhat: {fileID: 5733277490851422063}
   engage: {fileID: 0}
   bag: {fileID: 2621121744375580035}
+  mother: {fileID: 0}
   x: 0
   y: 0
   z: 0
   InInventory: 0
+  InShopList: 0
   interacting: 0
+  greeting: 0
   shopping: 0
+  lockVendor: 0
 --- !u!114 &604037060730096089
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -918,6 +923,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   whosdis: {fileID: 0}
+  mother: {fileID: 0}
   jobs: No
   groundCheck: {fileID: 5476143827125229420}
   groundNormal: {x: 0, y: 0, z: 0}
