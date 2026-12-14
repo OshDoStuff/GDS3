@@ -31,12 +31,24 @@ public class PlayerInput : MonoBehaviour
                 if(!work.InInventory) {work.openInventory();} 
                 else {work.closeInventory();}
             }
+            if(Keyboard.current.qKey.wasPressedThisFrame)
+            {
+                if(!work.InShopList) {work.openShopList();} 
+                else {work.closeShopList();}
+            }
             if(Keyboard.current.ctrlKey.wasPressedThisFrame) {what.sprintTog();}
-            if(Mouse.current.leftButton.wasPressedThisFrame) {work.interact();}
+            if (!work.lockVendor)
+            {
+                if(Mouse.current.leftButton.wasPressedThisFrame) {work.interact();}
+            }
         }
         if (work.shopping)
         {
             if(Mouse.current.rightButton.wasPressedThisFrame) {work.quit();}
+        }
+        if (work.greeting)
+        {
+            if(Mouse.current.leftButton.wasPressedThisFrame) {work.greetSpeedup();}
         }
     }
 }

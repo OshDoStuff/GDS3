@@ -23,7 +23,7 @@ public class PlayerAction : MonoBehaviour
     public VendorAction whodowhat;
     public UIControls engage;
     public InventoryControl bag;
-
+    public Mother mother;
     private float moveSpeed;
     private float walkSpeed => numbers.moveSpeed;
     private float sprintSpeed => numbers.sprintSpeed;
@@ -100,6 +100,7 @@ public class PlayerAction : MonoBehaviour
     {
         InInventory = true;
         bag.updateInventory();
+        engage.shoppingListPanel.SetActive(false);
         engage.inventoryPanel.SetActive(true);
     }
 
@@ -109,16 +110,51 @@ public class PlayerAction : MonoBehaviour
         engage.inventoryPanel.SetActive(false);
     }
 
+    [ReadOnly] public bool InShopList = false;
+    public void openShopList()
+    {
+        InShopList = true;
+        bag.updateInventory();
+        engage.shoppingListPanel.SetActive(true);
+        engage.inventoryPanel.SetActive(false);
+    }
+
+    public void closeShopList()
+    {
+        InShopList = false;
+        engage.shoppingListPanel.SetActive(false);
+    }
+
     [Header("NPC")]
 
     //-initiate interaction
     [ReadOnly] public bool interacting = false;
+    [ReadOnly] public bool greeting = false;
 
     //-better control of the quit function.
     [ReadOnly] public bool shopping = false;
     public void interact()
     {   
         closeInventory();
+
+        if (sense.mother != null)
+        {
+            if(mother.questGive)
+            {
+                print("mother");
+                sense.mother.generateShoppingList();
+                mother.questGive = false;
+            } else
+            {
+                if(mother.CrossCheckShopList())
+                {
+                    print("Good job little one, the changes are yours");
+                } else
+                {
+                    print("Haiyaaa... All those year I raised you only for you to fail at reading your shopping list");
+                }
+            }
+        }
 
         if(sense.jobs != "No")
         {
@@ -133,14 +169,29 @@ public class PlayerAction : MonoBehaviour
         }
     }
 
+    public void greetSpeedup()
+    {
+        greeting = false;
+        engage.FinishDialogue();
+    }
+
     IEnumerator openShop()
     {
+        yield return null;
+
+        greeting = true;
         string dialogue = whodowhat.vendorChat();
         float waitTime = Mathf.Clamp(dialogue.Length * 0.025f, 2f, 8f);
 
-        yield return new WaitForSeconds(waitTime + 1);
+        float timer = 0f;
+        while (timer < waitTime + 1f && greeting)
+        {
+            timer += Time.deltaTime;
+            yield return null;
+        }
 
         whodowhat.vendorSell();
+        greeting = false;
         StartAmbience();
         engage.goodsPanel.SetActive(true);
         shopping = true;
@@ -192,13 +243,17 @@ public class PlayerAction : MonoBehaviour
         StartCoroutine(goodbyes());
     }
 
+    [ReadOnly] public bool lockVendor = false;
     IEnumerator goodbyes()
     {
+        lockVendor = true;
+
         string dialogue = whodowhat.vendorChatGoodbye();
         float waitTime = Mathf.Clamp(dialogue.Length * 0.025f, 2f, 8f);
 
         yield return new WaitForSeconds(waitTime + 1);
-
+        
+        lockVendor = false;
         engage.QuitShop();
     }
 

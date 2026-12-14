@@ -17,7 +17,8 @@ public class PlayerSensor : MonoBehaviour
     public LayerMask npc;
     private float interactRange = 2f;
 
-    [ReadOnly] public Vendor whosdis;
+    public Vendor whosdis;
+    public Mother mother;
     [ReadOnly] public string jobs = "No";
 
     [Header("Ground Sense")]
@@ -60,6 +61,7 @@ public class PlayerSensor : MonoBehaviour
                 }
             }
 
+            mother = hit.collider.GetComponentInParent<Mother>();
             whosdis = hit.collider.GetComponent<Vendor>();
 
             if(whosdis != null)
@@ -77,6 +79,7 @@ public class PlayerSensor : MonoBehaviour
             } 
         } else
         {
+            mother = null;
             whosdis = null;
 
             if (currentTarget != null)

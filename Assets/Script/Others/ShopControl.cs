@@ -19,6 +19,7 @@ public class ShopControl : MonoBehaviour
         foreach(Transform child in goodsList)
         {
             Destroy(child.gameObject);
+            haggledPrice.Clear();
         }
 
         foreach (Goods goods in vendor.goods)
@@ -52,36 +53,48 @@ public class ShopControl : MonoBehaviour
 
         controls.goodsPanel.SetActive(false);
         controls.selectedGoods.SetActive(true);
+
+        if(haggledPrice.TryGetValue(selectedGoods, out float savedPrice))
+        {currentPrice = savedPrice;} else {currentPrice = selectedGoods.price;}
         
         selectedGoodsName.text = selectedGoods.name;
-        selectedGoodsPrice.text = currentPrice.ToString("F3") + "vnđ";
+        priceUpdate();
 
         TMP_Text haggleText = haggleDescription.GetComponentInChildren<TMP_Text>();
         TMP_Text pirateText = pirateDescription.GetComponentInChildren<TMP_Text>();
 
         haggleDescription.GetComponent<Button>().interactable = 
-            goods.haggleDifficulty != 0;
+            goods.haggleDifficulty != 0 && !haggledGoods.Exists(item => item.name == goods.name);
         haggleText.text = goods.haggleDifficulty == 0 ?
         "Haggle(Unavailable)" : "Haggle(" + goods.haggleDifficulty + ")";
 
         pirateDescription.GetComponent<Button>().interactable =
-            goods.pirateDifficulty != 0 && !piratedGoods.Contains(goods);
+            goods.pirateDifficulty != 0 && !piratedGoods.Exists(item => item.name == goods.name);
         pirateText.text = goods.pirateDifficulty == 0 ? 
         "Pirate(Unavailable)" : "Pirate(" + goods.pirateDifficulty + ")";
     }
 
+//---Buy---
     public void BuySelectedGoods()
-    {
+    {   
+        float boughtFor = currentPrice;
+        
         inventory.AddItem(selectedGoods);
+        currentPrice = selectedGoods.price;
+        haggledPrice.Clear();
+        priceUpdate();
         string dialogue = whodowhat.vendorChatThankyou();
             if (pauseRoutine != null)
             {
                 StopCoroutine(pauseRoutine);
             }
             pauseRoutine = StartCoroutine(PauseAmbience(dialogue));
-        print("Bought " + selectedGoods.name);
+        print("Bought " + selectedGoods.name + " for " + boughtFor.ToString("F3") + "vnđ");
     }
 
+//---Haggle---
+
+    public List<Goods> haggledGoods = new List<Goods>();
     public void HaggleGoods()
     {
         TMP_Text haggleText = haggleDescription.GetComponentInChildren<TMP_Text>();
@@ -125,19 +138,24 @@ public class ShopControl : MonoBehaviour
         } 
     }
 
+    public Dictionary<Goods, float> haggledPrice = 
+        new Dictionary<Goods, float>();
     
     public void vendorDiscount()
-    {
+    {   
+        haggledGoods.Add(selectedGoods);
         int difficulty = selectedGoods.haggleDifficulty;
         int discountPercent = Mathf.RoundToInt(
             Mathf.Lerp(25f, 5f, (difficulty -1)/19f));
 
         currentPrice = selectedGoods.price*(1f - discountPercent/100f);
-        selectedGoodsPrice.text = currentPrice.ToString("F3") + "vnđ";
+        haggledPrice[selectedGoods] = currentPrice;
+        priceUpdate();
     }
 
     public void vendorRaise()
     {
+        haggledGoods.Add(selectedGoods);
         bool priceIncrease = Random.value < 0.5f;
         int difficulty = selectedGoods.haggleDifficulty;
 
@@ -147,10 +165,12 @@ public class ShopControl : MonoBehaviour
                 Mathf.Lerp(5f, 12f, (difficulty -1) / 19f));
 
             currentPrice *= 1f + raisePercent / 100f;
-            selectedGoodsPrice.text = currentPrice.ToString("F3") + "vnđ";
+            haggledPrice[selectedGoods] = currentPrice;
+            priceUpdate();
         }
     }
     
+//---Pirate---
     public List<Goods> piratedGoods = new List<Goods>();
     public void PirateGoods()
     {
@@ -205,7 +225,7 @@ public class ShopControl : MonoBehaviour
         priceMultiplier += 0.5f;
 
         currentPrice = selectedGoods.price * priceMultiplier;
-        selectedGoodsPrice.text = "$" + currentPrice.ToString("F3");
+        priceUpdate();
     }
 
     Coroutine pauseRoutine;
@@ -216,9 +236,16 @@ public class ShopControl : MonoBehaviour
         yield return new WaitForSeconds(waitTime + 0.5f);
         who.StartAmbience();
     }
+
+//---Back---
     public void BacktoBrowse()
     {
         controls.goodsPanel.SetActive(true);
         controls.selectedGoods.SetActive(false);
+    }
+
+    public void priceUpdate()
+    {
+        selectedGoodsPrice.text = currentPrice.ToString("F3") + "vnđ";
     }
 }
