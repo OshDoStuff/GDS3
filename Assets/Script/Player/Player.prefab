@@ -127,6 +127,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VendorAction
   data: {fileID: 425085674018116590}
   sense: {fileID: 1130794850003255298}
+  show: {fileID: 0}
+  shop: {fileID: 0}
 --- !u!1 &702419571774010609
 GameObject:
   m_ObjectHideFlags: 0
@@ -270,7 +272,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1296791975797915658
 Transform:
   m_ObjectHideFlags: 0
@@ -517,7 +519,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &5476143827125229420
 Transform:
   m_ObjectHideFlags: 0
@@ -679,11 +681,13 @@ GameObject:
   - component: {fileID: 8681263849177060148}
   - component: {fileID: 5327454253455483327}
   - component: {fileID: 8525974687724818179}
+  - component: {fileID: 5465746594166181626}
   - component: {fileID: 8053645510303635957}
   - component: {fileID: 604037060730096089}
   - component: {fileID: 7974631796292925327}
   - component: {fileID: 1130794850003255298}
   - component: {fileID: 8537273140731183807}
+  - component: {fileID: 2621121744375580035}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -700,7 +704,7 @@ Transform:
   m_GameObject: {fileID: 7189472408979006857}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.22116, y: 2.493, z: -17.77614}
+  m_LocalPosition: {x: -3.22116, y: 2.493, z: -14.95}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -779,7 +783,7 @@ CapsuleCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
@@ -808,7 +812,7 @@ Rigidbody:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
@@ -816,6 +820,20 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
+--- !u!114 &5465746594166181626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7189472408979006857}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04cb1af9a89170149b81c6b9c3301710, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
+  cash: 0
+  inventory: []
 --- !u!114 &8053645510303635957
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -834,11 +852,14 @@ MonoBehaviour:
   sense: {fileID: 1130794850003255298}
   numbers: {fileID: 604037060730096089}
   what: {fileID: 8537273140731183807}
-  who: {fileID: 0}
-  whodowhat: {fileID: 0}
+  who: {fileID: 425085674018116590}
+  whodowhat: {fileID: 5733277490851422063}
+  engage: {fileID: 0}
+  bag: {fileID: 2621121744375580035}
   x: 0
   y: 0
   z: 0
+  InInventory: 0
   interacting: 0
   shopping: 0
 --- !u!114 &604037060730096089
@@ -892,17 +913,18 @@ MonoBehaviour:
   ground:
     serializedVersion: 2
     m_Bits: 64
+  currentTarget: {fileID: 0}
   npc:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
   whosdis: {fileID: 0}
   jobs: No
   groundCheck: {fileID: 5476143827125229420}
   groundNormal: {x: 0, y: 0, z: 0}
   isGrounded: 0
   onSlope: 0
-  handR: {fileID: 0}
-  handL: {fileID: 0}
+  handR: {fileID: 1082477256014258444}
+  handL: {fileID: 1164436140393727405}
 --- !u!114 &8537273140731183807
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -918,6 +940,21 @@ MonoBehaviour:
   work: {fileID: 8053645510303635957}
   currentMode: 0
   previousMode: 0
+--- !u!114 &2621121744375580035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7189472408979006857}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ccf946444fd3844fb4985ff44ad2165, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryControl
+  player: {fileID: 5465746594166181626}
+  inventoryEntryPrefab: {fileID: 9216124922672752197, guid: 2efa2ded7b5ea694fa2ead6795ad801f, type: 3}
+  inventoryContent: {fileID: 0}
 --- !u!1 &7646291047233678731
 GameObject:
   m_ObjectHideFlags: 0
@@ -969,7 +1006,7 @@ Camera:
   m_ShutterSpeed: 0.005
   m_Aperture: 16
   m_FocusDistance: 10
-  m_FocalLength: 50
+  m_FocalLength: 20.78461
   m_BladeCount: 5
   m_Curvature: {x: 2, y: 11}
   m_BarrelClipping: 0.25
@@ -984,13 +1021,13 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 60.000004
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 136
+    m_Bits: 128
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -999,7 +1036,7 @@ Camera:
   m_AllowMSAA: 1
   m_AllowDynamicResolution: 0
   m_ForceIntoRT: 0
-  m_OcclusionCulling: 1
+  m_OcclusionCulling: 0
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
 --- !u!114 &4185788157631375504
@@ -1014,7 +1051,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
-  m_RenderShadows: 1
+  m_RenderShadows: 0
   m_RequiresDepthTextureOption: 2
   m_RequiresOpaqueTextureOption: 2
   m_CameraType: 1
