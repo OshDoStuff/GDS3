@@ -36,7 +36,7 @@ public class PlayerInput : MonoBehaviour
                 if(!work.InShopList) {work.openShopList();} 
                 else {work.closeShopList();}
             }
-            if(Keyboard.current.ctrlKey.wasPressedThisFrame) {what.sprintTog();}
+            if(Keyboard.current.ctrlKey.wasPressedThisFrame) {what.sprintTog();}    
             if (!work.lockVendor)
             {
                 if(Mouse.current.leftButton.wasPressedThisFrame) {work.interact();}
