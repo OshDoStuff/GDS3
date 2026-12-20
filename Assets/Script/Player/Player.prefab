@@ -125,8 +125,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90d9ea5679fcae24fabc6e07321badbc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VendorAction
-  data: {fileID: 425085674018116590}
-  sense: {fileID: 1130794850003255298}
+  aio: {fileID: 9079221885064888263}
   show: {fileID: 0}
   shop: {fileID: 0}
 --- !u!1 &702419571774010609
@@ -282,7 +281,7 @@ Transform:
   m_GameObject: {fileID: 1545190562094436244}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -686,8 +685,8 @@ GameObject:
   - component: {fileID: 604037060730096089}
   - component: {fileID: 7974631796292925327}
   - component: {fileID: 1130794850003255298}
-  - component: {fileID: 8537273140731183807}
   - component: {fileID: 2621121744375580035}
+  - component: {fileID: 9079221885064888263}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -835,6 +834,8 @@ MonoBehaviour:
   cash: 0
   budget: 700
   inventory: []
+  current: 0
+  previous: 0
 --- !u!114 &8053645510303635957
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -849,18 +850,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAction
   head: {fileID: 5337197041813011049}
   spin: {fileID: 1296791975797915658}
-  look: {fileID: 3784087492725517329}
-  sense: {fileID: 1130794850003255298}
-  numbers: {fileID: 604037060730096089}
-  what: {fileID: 8537273140731183807}
-  who: {fileID: 425085674018116590}
-  whodowhat: {fileID: 5733277490851422063}
-  engage: {fileID: 0}
-  bag: {fileID: 2621121744375580035}
+  aio: {fileID: 9079221885064888263}
   mother: {fileID: 0}
   x: 0
   y: 0
   z: 0
+  complete: 0
   InInventory: 0
   InShopList: 0
   interacting: 0
@@ -881,12 +876,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttributes
   moveSpeed: 5
   sprintSpeed: 9
-  jump: 6
-  slopeJump: 5
-  groundAcceleration: 10
-  airDrag: 2
-  climbSpeed: 3
-  maxJump: 1
 --- !u!114 &7974631796292925327
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -899,9 +888,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc16828fec0944243952b69f4efd263d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInput
-  work: {fileID: 8053645510303635957}
-  what: {fileID: 8537273140731183807}
-  mouse: {fileID: 3784087492725517329}
+  aio: {fileID: 9079221885064888263}
 --- !u!114 &1130794850003255298
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -915,9 +902,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSensor
   head: {fileID: 5337197041813011049}
-  ground:
-    serializedVersion: 2
-    m_Bits: 64
   currentTarget: {fileID: 0}
   npc:
     serializedVersion: 2
@@ -925,27 +909,8 @@ MonoBehaviour:
   whosdis: {fileID: 0}
   mother: {fileID: 0}
   jobs: No
-  groundCheck: {fileID: 5476143827125229420}
-  groundNormal: {x: 0, y: 0, z: 0}
-  isGrounded: 0
-  onSlope: 0
   handR: {fileID: 1082477256014258444}
   handL: {fileID: 1164436140393727405}
---- !u!114 &8537273140731183807
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7189472408979006857}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ddd250befecc39d4d8e2e6a883b2af83, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerState
-  work: {fileID: 8053645510303635957}
-  currentMode: 0
-  previousMode: 0
 --- !u!114 &2621121744375580035
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -961,6 +926,27 @@ MonoBehaviour:
   player: {fileID: 5465746594166181626}
   inventoryEntryPrefab: {fileID: 9216124922672752197, guid: 2efa2ded7b5ea694fa2ead6795ad801f, type: 3}
   inventoryContent: {fileID: 0}
+--- !u!114 &9079221885064888263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7189472408979006857}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70aa720a7aecf7a44a7ac1e20aa4bf48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAIO
+  who: {fileID: 5465746594166181626}
+  doWhat: {fileID: 8053645510303635957}
+  feel: {fileID: 1130794850003255298}
+  numbers: {fileID: 604037060730096089}
+  cam: {fileID: 3784087492725517329}
+  loader: {fileID: 425085674018116590}
+  work: {fileID: 5733277490851422063}
+  uiControl: {fileID: 0}
+  bag: {fileID: 2621121744375580035}
 --- !u!1 &7646291047233678731
 GameObject:
   m_ObjectHideFlags: 0
