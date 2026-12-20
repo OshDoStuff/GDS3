@@ -10,8 +10,7 @@ public class Player : MonoBehaviour
     public void AddItem(Goods goods)
     {
         InventoryItem existingItem = inventory.Find(
-            item => item.goods == goods
-        );
+            item => item.itemName == goods.name);
 
         if(existingItem != null)
         {
@@ -21,4 +20,15 @@ public class Player : MonoBehaviour
             inventory.Add(new InventoryItem(goods));
         }
     }
+
+    //-State-
+
+    public enum playerMoveMode
+    {
+        Walk,
+        Sprint
+    }
+    [Header("MoveTog")]
+    [ReadOnly] public playerMoveMode current = playerMoveMode.Walk;
+    [ReadOnly] public playerMoveMode previous;
 }

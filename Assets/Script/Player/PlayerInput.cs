@@ -3,52 +3,48 @@ using UnityEngine.InputSystem;
 
 public class PlayerInput : MonoBehaviour
 {
-    public PlayerAction work;
-    public PlayerState what;
-    public PlayerCam mouse;
+    public PlayerAIO aio;
     void Update()
     {
         //reset
-        work.x = 0;
-        work.z = 0;
-        mouse.focused = true;
+        aio.doWhat.x = 0;
+        aio.doWhat.z = 0;
+        aio.cam.focused = true;
         
         //keybinds
-        if(!work.interacting)
-        {
-            if (Keyboard.current.wKey.isPressed) {work.MoveForward();}
-            if (Keyboard.current.aKey.isPressed) {work.MoveLeft();}
-            if (Keyboard.current.dKey.isPressed) {work.MoveRight();}
-            if (Keyboard.current.sKey.isPressed) {work.MoveBack();}
-            
-            if(Keyboard.current.altKey.isPressed) {mouse.focused = false;}
-            
-            if (Keyboard.current.spaceKey.wasPressedThisFrame) {}
+        if(!aio.doWhat.complete) {
+            if(!aio.doWhat.interacting)
+            {
+                if (Keyboard.current.wKey.isPressed) {aio.doWhat.MoveForward();}
+                if (Keyboard.current.aKey.isPressed) {aio.doWhat.MoveLeft();}
+                if (Keyboard.current.dKey.isPressed) {aio.doWhat.MoveRight();}
+                if (Keyboard.current.sKey.isPressed) {aio.doWhat.MoveBack();}
 
-            if(Keyboard.current.xKey.wasPressedThisFrame) {}
-            if(Keyboard.current.eKey.wasPressedThisFrame)
-            {
-                if(!work.InInventory) {work.openInventory();} 
-                else {work.closeInventory();}
+                if(Keyboard.current.altKey.isPressed) {aio.cam.focused = false;}
+                if(Keyboard.current.eKey.wasPressedThisFrame)   
+                {
+                    if(!aio.doWhat.InInventory) {aio.doWhat.openInventory();} 
+                    else {aio.doWhat.closeInventory();}
+                }
+                if(Keyboard.current.qKey.wasPressedThisFrame)
+                {
+                    if(!aio.doWhat.InShopList) {aio.doWhat.openShopList();} 
+                    else {aio.doWhat.closeShopList();}
+                }
+                if(Keyboard.current.ctrlKey.wasPressedThisFrame) {aio.doWhat.sprintTog();}
+                if (!aio.doWhat.lockVendor)
+                {
+                    if(Mouse.current.leftButton.wasPressedThisFrame) {aio.doWhat.interact();}
+                }
             }
-            if(Keyboard.current.qKey.wasPressedThisFrame)
+            if (aio.doWhat.shopping)
             {
-                if(!work.InShopList) {work.openShopList();} 
-                else {work.closeShopList();}
+                if(Mouse.current.rightButton.wasPressedThisFrame) {aio.doWhat.quit();}
             }
-            if(Keyboard.current.ctrlKey.wasPressedThisFrame) {what.sprintTog();}    
-            if (!work.lockVendor)
+            if (aio.doWhat.greeting)
             {
-                if(Mouse.current.leftButton.wasPressedThisFrame) {work.interact();}
+                if(Mouse.current.leftButton.wasPressedThisFrame) {aio.doWhat.greetSpeedup();}
             }
-        }
-        if (work.shopping)
-        {
-            if(Mouse.current.rightButton.wasPressedThisFrame) {work.quit();}
-        }
-        if (work.greeting)
-        {
-            if(Mouse.current.leftButton.wasPressedThisFrame) {work.greetSpeedup();}
         }
     }
 }

@@ -1,17 +1,15 @@
-using System.Collections;
-using System.Diagnostics.Tracing;
 using UnityEngine;
 
 public class VendorAction : MonoBehaviour
 {
-    public VendorLoader data;
-    public PlayerSensor sense;
+    public PlayerAIO aio;
     public UIControls show;
     public ShopControl shop;
 
+    //-Yap-
     public string vendorChat()
     {
-        Speech speech = data.LoadVendorChat(sense.jobs);
+        Speech speech = aio.loader.LoadVendorChat(aio.feel.jobs);
         show.SetVendorName(speech.vendorName);
 
         if( speech != null && speech.chats != null &&
@@ -27,10 +25,9 @@ public class VendorAction : MonoBehaviour
         }
         return "";
     }
-
     public string vendorChatAmbience()
     {
-        Speech speech = data.LoadVendorChat(sense.jobs);
+        Speech speech = aio.loader.LoadVendorChat(aio.feel.jobs);
         show.SetVendorName(speech.vendorName);
     
         if( speech != null && speech.chats != null &&
@@ -45,10 +42,9 @@ public class VendorAction : MonoBehaviour
         }
         return "";
     }
-
     public string vendorChatThankyou()
     {
-        Speech speech = data.LoadVendorChat(sense.jobs);
+        Speech speech = aio.loader.LoadVendorChat(aio.feel.jobs);
         show.SetVendorName(speech.vendorName);
 
         if (speech != null && speech.chats != null &&
@@ -63,10 +59,9 @@ public class VendorAction : MonoBehaviour
         }
         return "";
     }
-
     public string vendorChatGoodbye()
     {
-        Speech speech = data.LoadVendorChat(sense.jobs);
+        Speech speech = aio.loader.LoadVendorChat(aio.feel.jobs);
         show.SetVendorName(speech.vendorName);
 
         if (speech != null && speech.chats != null &&
@@ -83,8 +78,8 @@ public class VendorAction : MonoBehaviour
     }
     public void vendorSell()
     {
-        VendorData vendor = data.LoadVendorWork(sense.jobs);
-        Speech speech = data.LoadVendorChat(sense.jobs);
+        VendorData vendor = aio.loader.LoadVendorWork(aio.feel.jobs);
+        Speech speech = aio.loader.LoadVendorChat(aio.feel.jobs);
         show.SetVendorName(speech.vendorName);
     
         if(vendor != null && speech != null)
@@ -92,10 +87,9 @@ public class VendorAction : MonoBehaviour
             shop.Stock(vendor);
         }
     }
-
     public string vendorChatHaggleSuccess()
     {
-        Speech speech = data.LoadVendorChat(sense.jobs);
+        Speech speech = aio.loader.LoadVendorChat(aio.feel.jobs);
     
         if (speech != null && speech.chats != null &&
             speech.chats.haggleSucceed != null &&
@@ -109,10 +103,9 @@ public class VendorAction : MonoBehaviour
         }
         return "";
     }
-
     public string vendorChatHaggleFailed()
     {
-        Speech speech = data.LoadVendorChat(sense.jobs);
+        Speech speech = aio.loader.LoadVendorChat(aio.feel.jobs);
     
         if (speech != null && speech.chats != null &&
             speech.chats.haggleFailed != null &&
@@ -126,10 +119,9 @@ public class VendorAction : MonoBehaviour
         }
         return "";
     }
-
     public string vendorChatPirateSuccess()
     {
-        Speech speech = data.LoadVendorChat(sense.jobs);
+        Speech speech = aio.loader.LoadVendorChat(aio.feel.jobs);
     
         if (speech != null && speech.chats != null &&
             speech.chats.pirateSucceed != null &&
@@ -143,10 +135,9 @@ public class VendorAction : MonoBehaviour
         }
         return "";
     }
-
     public string vendorChatPirateFailed()
     {
-        Speech speech = data.LoadVendorChat(sense.jobs);
+        Speech speech = aio.loader.LoadVendorChat(aio.feel.jobs);
     
         if (speech != null && speech.chats != null &&
             speech.chats.pirateFailed != null &&
@@ -160,4 +151,6 @@ public class VendorAction : MonoBehaviour
         }
         return "";
     }
+    //-Act-
+
 }

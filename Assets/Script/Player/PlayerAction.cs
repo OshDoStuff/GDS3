@@ -1,7 +1,5 @@
 using System.Collections;
-using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 public class PlayerAction : MonoBehaviour
 {
@@ -15,26 +13,29 @@ public class PlayerAction : MonoBehaviour
     public Transform head;
     public Transform spin;
 
-    public PlayerCam look;
-    public PlayerSensor sense;
-    public PlayerAttributes numbers;
-    public PlayerState what;
-    public VendorLoader who;
-    public VendorAction whodowhat;
-    public UIControls engage;
-    public InventoryControl bag;
+    public PlayerAIO aio;
     public Mother mother;
     private float moveSpeed;
-    private float walkSpeed => numbers.moveSpeed;
-    private float sprintSpeed => numbers.sprintSpeed;
+    private float walkSpeed => aio.numbers.moveSpeed;
+    private float sprintSpeed => aio.numbers.sprintSpeed;
+
+    public void sprintTog()
+    {
+        aio.who.current = aio.who.current == Player.playerMoveMode.Sprint 
+            ? aio.who.previous 
+            : Player.playerMoveMode.Sprint;
+        
+        speedUpdate();
+    }
+
     public void speedUpdate()
     {
-        switch(what.currentMode)
+        switch(aio.who.current)
         {
-            case PlayerState.playerMovement.NormalWalk:
+            case Player.playerMoveMode.Walk:
                 moveSpeed = walkSpeed;
                 break;
-            case PlayerState.playerMovement.Sprint:
+            case Player.playerMoveMode.Sprint:
                 moveSpeed = sprintSpeed;
                 break;
         }
@@ -43,6 +44,8 @@ public class PlayerAction : MonoBehaviour
     [ReadOnly]public float x;
     [ReadOnly]public float y;
     [ReadOnly]public float z;
+
+    public bool complete = false;
     
     public void MoveForward()   {z += moveSpeed;}
     public void MoveLeft()      {x -= moveSpeed;}
@@ -55,94 +58,59 @@ public class PlayerAction : MonoBehaviour
         spin.rotation = Quaternion.Euler(0f, head.eulerAngles.y, 0f);
         moveDir = spin.forward * z + spin.right * x;
 
-        rb.useGravity = !sense.onSlope;
-        
-        if(sense.onSlope)
-        {
-            SlopePhysics();
-        } else
-        {
-            GroundPhysics();
-        }
-        Debug.DrawRay(transform.position, moveDir, Color.blue);
-    }
-
-    void SlopePhysics()
-    {
-        moveDir = Vector3.ProjectOnPlane(moveDir, sense.groundNormal).normalized * moveSpeed;
-
-        rb.linearVelocity = moveDir;
-    }
-
-    private float groundAcceleration => numbers.groundAcceleration;
-    private float airDrag => numbers.airDrag;
-    void GroundPhysics()
-    {   
-        float timeComp = 1f / Mathf.Max(Time.timeScale, 0.01f);
-        float currentAcceleration = sense.isGrounded? groundAcceleration : airDrag;
-        
-        moveDir = Vector3.ProjectOnPlane(moveDir, sense.groundNormal).normalized * moveSpeed;
-
-        float targetX = Mathf.Lerp(rb.linearVelocity.x, moveDir.x, currentAcceleration * Time.deltaTime * timeComp);
-        float targetZ = Mathf.Lerp(rb.linearVelocity.z, moveDir.z, currentAcceleration * Time.deltaTime * timeComp);
+        float targetX = Mathf.Lerp(rb.linearVelocity.x, moveDir.x, 1f);
+        float targetZ = Mathf.Lerp(rb.linearVelocity.z, moveDir.z, 1f);
 
         rb.linearVelocity = new Vector3(targetX, rb.linearVelocity.y, targetZ);
-
-        if(moveDir == Vector3.zero && what.currentMode == PlayerState.playerMovement.Sprint)
-        {
-            what.currentMode = what.previousMode;
-            speedUpdate();
-        }
     }
 
+    //-Inventory
     [ReadOnly] public bool InInventory = false;
     public void openInventory()
     {
         InInventory = true;
-        bag.updateInventory();
-        engage.shoppingListPanel.SetActive(false);
-        engage.inventoryPanel.SetActive(true);
+        aio.bag.updateInventory();
+        aio.uiControl.shoppingListPanel.SetActive(false);
+        aio.uiControl.inventoryPanel.SetActive(true);
     }
 
     public void closeInventory()
     {
         InInventory = false;
-        engage.inventoryPanel.SetActive(false);
+        aio.uiControl.inventoryPanel.SetActive(false);
     }
 
     [ReadOnly] public bool InShopList = false;
     public void openShopList()
     {
         InShopList = true;
-        bag.updateInventory();
-        engage.shoppingListPanel.SetActive(true);
-        engage.inventoryPanel.SetActive(false);
+        aio.bag.updateInventory();
+        aio.uiControl.shoppingListPanel.SetActive(true);
+        aio.uiControl.inventoryPanel.SetActive(false);
     }
 
     public void closeShopList()
     {
         InShopList = false;
-        engage.shoppingListPanel.SetActive(false);
+        aio.uiControl.shoppingListPanel.SetActive(false);
     }
 
     [Header("NPC")]
-
     //-initiate interaction
     [ReadOnly] public bool interacting = false;
     [ReadOnly] public bool greeting = false;
-
     //-better control of the quit function.
     [ReadOnly] public bool shopping = false;
     public void interact()
     {   
         closeInventory();
 
-        if (sense.mother != null)
+        if (aio.feel.mother != null)
         {
             if(mother.questGive)
             {
                 print("mother");
-                sense.mother.generateShoppingList();
+                aio.feel.mother.generateShoppingList();
                 mother.questGive = false;
             } else
             {
@@ -156,14 +124,14 @@ public class PlayerAction : MonoBehaviour
             }
         }
 
-        if(sense.jobs != "No")
+        if(aio.feel.jobs != "No")
         {
-            VendorData vendor = who.LoadVendorWork(sense.jobs);
+            VendorData vendor = aio.loader.LoadVendorWork(aio.feel.jobs);
 
             if(vendor != null)
             {
                 interacting = true;
-                engage.OpenShop();
+                aio.uiControl.OpenShop();
                 StartCoroutine(openShop());
             }
         }
@@ -172,7 +140,7 @@ public class PlayerAction : MonoBehaviour
     public void greetSpeedup()
     {
         greeting = false;
-        engage.FinishDialogue();
+        aio.uiControl.FinishDialogue();
     }
 
     IEnumerator openShop()
@@ -180,7 +148,7 @@ public class PlayerAction : MonoBehaviour
         yield return null;
 
         greeting = true;
-        string dialogue = whodowhat.vendorChat();
+        string dialogue = aio.work.vendorChat();
         float waitTime = Mathf.Clamp(dialogue.Length * 0.025f, 2f, 8f);
 
         float timer = 0f;
@@ -190,10 +158,10 @@ public class PlayerAction : MonoBehaviour
             yield return null;
         }
 
-        whodowhat.vendorSell();
+        aio.work.vendorSell();
         greeting = false;
         StartAmbience();
-        engage.goodsPanel.SetActive(true);
+        aio.uiControl.goodsPanel.SetActive(true);
         shopping = true;
     }
     
@@ -203,7 +171,7 @@ public class PlayerAction : MonoBehaviour
 
         while(shopping)
         {
-            string dialogue = whodowhat.vendorChatAmbience();
+            string dialogue = aio.work.vendorChatAmbience();
 
             if (dialogue != "")
             {
@@ -237,8 +205,8 @@ public class PlayerAction : MonoBehaviour
         StopAmbience();
         interacting = false;
         shopping = false;
-        engage.goodsPanel.SetActive(false);
-        engage.selectedGoods.SetActive(false);
+        aio.uiControl.goodsPanel.SetActive(false);
+        aio.uiControl.selectedGoods.SetActive(false);
 
         StartCoroutine(goodbyes());
     }
@@ -248,20 +216,20 @@ public class PlayerAction : MonoBehaviour
     {
         lockVendor = true;
 
-        string dialogue = whodowhat.vendorChatGoodbye();
+        string dialogue = aio.work.vendorChatGoodbye();
         float waitTime = Mathf.Clamp(dialogue.Length * 0.025f, 2f, 8f);
 
         yield return new WaitForSeconds(waitTime + 1);
         
         lockVendor = false;
-        engage.QuitShop();
+        aio.uiControl.QuitShop();
     }
 
     void Update()
     {
         if(interacting)
         {
-            look.focused = false;
+            aio.cam.focused = false;
         }
     }
 }

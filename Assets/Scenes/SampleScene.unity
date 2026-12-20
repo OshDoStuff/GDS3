@@ -1027,6 +1027,11 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 3363072166012393110, guid: a63bf8f8217f7e24eba9d43a589a3920, type: 3}
   m_PrefabInstance: {fileID: 5459243264476935299}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &579709511 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7189472408979006857, guid: 817bd7b71bbbc1e4982153575459f129, type: 3}
+  m_PrefabInstance: {fileID: 34053311079044785}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &700211207
 GameObject:
   m_ObjectHideFlags: 0
@@ -1761,6 +1766,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df859a9fc9a6f934f84136219a7a988a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIControls
+--- !u!114 &1344863922 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3784087492725517329, guid: 817bd7b71bbbc1e4982153575459f129, type: 3}
+  m_PrefabInstance: {fileID: 34053311079044785}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c4da1c9a1ec44f4abfb725dc6185c22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCam
 --- !u!1 &1381310275
 GameObject:
   m_ObjectHideFlags: 0
@@ -2157,7 +2173,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1130794850003255298, guid: 817bd7b71bbbc1e4982153575459f129, type: 3}
   m_PrefabInstance: {fileID: 34053311079044785}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 579709511}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 435dd6d62b8e69c4e9fabaf1bfe2c927, type: 3}
@@ -2168,7 +2184,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8053645510303635957, guid: 817bd7b71bbbc1e4982153575459f129, type: 3}
   m_PrefabInstance: {fileID: 34053311079044785}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 579709511}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ae6bdb297c834634983b6f295fbb11a8, type: 3}
@@ -2179,12 +2195,55 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5465746594166181626, guid: 817bd7b71bbbc1e4982153575459f129, type: 3}
   m_PrefabInstance: {fileID: 34053311079044785}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 579709511}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04cb1af9a89170149b81c6b9c3301710, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
+--- !u!114 &1547826846 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2621121744375580035, guid: 817bd7b71bbbc1e4982153575459f129, type: 3}
+  m_PrefabInstance: {fileID: 34053311079044785}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579709511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ccf946444fd3844fb4985ff44ad2165, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryControl
+--- !u!114 &1547826848 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 604037060730096089, guid: 817bd7b71bbbc1e4982153575459f129, type: 3}
+  m_PrefabInstance: {fileID: 34053311079044785}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579709511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34237dbeb60cad242b51b2950837dbf3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttributes
+--- !u!114 &1547826855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579709511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70aa720a7aecf7a44a7ac1e20aa4bf48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAIO
+  who: {fileID: 1547826845}
+  doWhat: {fileID: 1547826839}
+  feel: {fileID: 1547826836}
+  numbers: {fileID: 1547826848}
+  cam: {fileID: 1344863922}
+  loader: {fileID: 1854162564}
+  work: {fileID: 968090831}
+  uiControl: {fileID: 0}
+  bag: {fileID: 1547826846}
 --- !u!1 &1571022220
 GameObject:
   m_ObjectHideFlags: 0
@@ -3128,6 +3187,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1296791975797915658, guid: 817bd7b71bbbc1e4982153575459f129, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 2621121744375580035, guid: 817bd7b71bbbc1e4982153575459f129, type: 3}
       propertyPath: inventoryContent
       value: 
@@ -3173,6 +3236,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5733277490851422063, guid: 817bd7b71bbbc1e4982153575459f129, type: 3}
+      propertyPath: aio
+      value: 
+      objectReference: {fileID: 1547826855}
+    - target: {fileID: 5733277490851422063, guid: 817bd7b71bbbc1e4982153575459f129, type: 3}
       propertyPath: shop
       value: 
       objectReference: {fileID: 1975699803}
@@ -3184,6 +3251,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 7974631796292925327, guid: 817bd7b71bbbc1e4982153575459f129, type: 3}
+      propertyPath: aio
+      value: 
+      objectReference: {fileID: 1547826855}
+    - target: {fileID: 8053645510303635957, guid: 817bd7b71bbbc1e4982153575459f129, type: 3}
+      propertyPath: aio
+      value: 
+      objectReference: {fileID: 1547826855}
     - target: {fileID: 8053645510303635957, guid: 817bd7b71bbbc1e4982153575459f129, type: 3}
       propertyPath: engage
       value: 
@@ -3192,10 +3267,14 @@ PrefabInstance:
       propertyPath: mother
       value: 
       objectReference: {fileID: 199526971}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8537273140731183807, guid: 817bd7b71bbbc1e4982153575459f129, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7189472408979006857, guid: 817bd7b71bbbc1e4982153575459f129, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1547826855}
   m_SourcePrefab: {fileID: 100100000, guid: 817bd7b71bbbc1e4982153575459f129, type: 3}
 --- !u!1001 &660892647289159287
 PrefabInstance:

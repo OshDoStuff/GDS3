@@ -63,12 +63,12 @@ public class ShopControl : MonoBehaviour
         haggleDescription.GetComponent<Button>().interactable = 
             goods.haggleDifficulty != 0 && !haggledGoods.Exists(item => item.name == goods.name);
         haggleText.text = goods.haggleDifficulty == 0 ?
-        "Haggle(Unavailable)" : "Haggle(" + goods.haggleDifficulty + ")";
+            "Haggle(Unavailable)" : "Haggle(" + goods.haggleDifficulty + ")";
 
         pirateDescription.GetComponent<Button>().interactable =
             goods.pirateDifficulty != 0 && !piratedGoods.Exists(item => item.name == goods.name);
         pirateText.text = goods.pirateDifficulty == 0 ? 
-        "Pirate(Unavailable)" : "Pirate(" + goods.pirateDifficulty + ")";
+            "Pirate(Unavailable)" : "Pirate(" + goods.pirateDifficulty + ")";
     }
 
 //---Buy---
