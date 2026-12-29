@@ -6,20 +6,19 @@ public class PlayerSensor : MonoBehaviour
 
     [Header("Sense NPC")]
     public Nametag currentTarget;
-    public LayerMask npc;
+    public LayerMask interactable;
     private float interactRange = 2f;
 
-    public Vendor whosdis;
-    public Mother mother;
+    [ReadOnly] public Interactable interacted;
     [ReadOnly] public string jobs = "No";
 
     void Update()
     {
-    //---NPC detect---
+    //---Interact detect---
         jobs = "No";
         Ray ray = new Ray(head.position, head.forward);
 
-        if(Physics.Raycast(ray, out RaycastHit hit, interactRange, npc))
+        if(Physics.Raycast(ray, out RaycastHit hit, interactRange, interactable))
         {   
             Nametag target = hit.collider.GetComponent<Vendor>() ?.GetComponentInChildren<Nametag>();
 
@@ -29,40 +28,35 @@ public class PlayerSensor : MonoBehaviour
                 {
                     currentTarget.SetTargeted(false);
                 }
-                    currentTarget = target;
+                
+                currentTarget = target;
 
                 if(currentTarget != null)
                 {
                     currentTarget.SetTargeted(true);
                 }
             }
+            
+            Interactable interact = hit.collider.GetComponent<Interactable>();
+            Vendor vendor = hit.collider.GetComponent<Vendor>();
 
-            mother = hit.collider.GetComponentInParent<Mother>();
-            whosdis = hit.collider.GetComponent<Vendor>();
-
-            if(whosdis != null)
+            if(vendor != null)
             {
-                jobs =  whosdis.Butcher             ? "butcher" :
-                        whosdis.VegieSeller         ? "vegie_seller" :
-                        whosdis.FishSeller          ? "fish_seller" :
-                        whosdis.ChickenSeller       ? "chicken_seller" :
-                        whosdis.CondimentsSeller    ? "condiment_seller" :
-                        whosdis.CandySeller         ? "candy_seller" :    
-                        whosdis.EggSeller           ? "egg_seller" :
-                        whosdis.RiceSeller          ? "rice_seller" :
-                        whosdis.DrinkSeller         ? "drink_seller" : 
-                        whosdis.Special             ? "special" : "No";
-            } 
-        } else
-        {
-            mother = null;
-            whosdis = null;
+                jobs = vendor.GetJob();
+            } else
+            {
+                jobs = "No";
+            }
 
+            interacted = interact;
+        } else 
+        {
             if (currentTarget != null)
             {
                 currentTarget.SetTargeted(false);
                 currentTarget = null;
             }
+            interacted = null;
         }
     }
 

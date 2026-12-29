@@ -103,35 +103,9 @@ public class PlayerAction : MonoBehaviour
     {   
         closeInventory();
 
-        if (aio.feel.mother != null)
+        if(aio.feel.interacted != null)
         {
-            if(aio.mother.questGive)
-            {
-                print("mother");
-                aio.feel.mother.generateShoppingList();
-                aio.mother.questGive = false;
-            } else
-            {
-                if(aio.mother.CrossCheckShopList())
-                {
-                    print("Good job little one, the changes are yours");
-                } else
-                {
-                    print("Haiyaaa... All those year I raised you only for you to fail at reading your shopping list");
-                }
-            }
-        }
-
-        if(aio.feel.jobs != "No")
-        {
-            VendorData vendor = aio.loader.LoadVendorWork(aio.feel.jobs);
-
-            if(vendor != null)
-            {
-                interacting = true;
-                aio.uiControl.OpenShop();
-                aio.work.openShop();
-            }
+            aio.feel.interacted.Interact();
         }
     }
 

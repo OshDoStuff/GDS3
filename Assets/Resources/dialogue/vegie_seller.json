@@ -1,0 +1,50 @@
+{
+  "vendorType" : "vegie_seller",
+  "vendorName" : "",
+  "chats" : {
+    "greetings" : [
+	    "Hello.","What do you want?",
+	    "Do you want to buy something?",
+	    "...",
+	    "Do you want something?",
+	    "What."
+    ], 
+	"ambience" : [
+        "Stop staring. I know I'm as cool as a cucumber",
+        "*Silently judging*"
+    ],
+    "thankYou" : [
+	    "Okay.",
+	    "Pleasure doing business.",
+	    "I love making money.",
+	    "Sweet, sweet cash"
+    ],
+    "haggleSucceed" : [
+	    "Whatever. Scurry along.",
+	    "Sure, whatever.",
+	    "Do you not have enough for some vegetables? Really? I pity you.",
+	    "I pity the poor.",
+	    "Fine, I'll do charity today."
+    ],
+    "haggleFailed" : [
+	    "Insolent child.",
+	    "Who do you think I am?",
+	    "Stupid.",
+	    "Is there nothing between those ears?",
+	    "Pitiful haggler."
+    ],
+    "pirateSucceed" : [
+	    "...",
+	    "Wait, is my stock much less than I remember? Hm... The vegetables must've grown legs."
+    ],
+    "pirateFailed" : [
+	    "YOU! LITTLE RAT!",
+	    "THIEF! I'm sure your mom is so proud.",
+	    "I'll let you have a taste of these  slippers!"
+    ],
+    "goodByes" : [
+	"Bye.",
+	"Okay, bye."
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Mother : MonoBehaviour
+public class Mother : Interactable
 {
     public bool questGive = true;
     public PlayerAIO aio;
@@ -74,5 +74,24 @@ public class Mother : MonoBehaviour
 
         Debug.Log("Shopping List Completed");
         return true;
+    }
+
+    public override void Interact()
+    {
+        if(questGive)
+        {
+            print("mother");
+            generateShoppingList();
+            questGive = false;
+        } else
+        {
+            if(CrossCheckShopList())
+            {
+                print("Good job little one, the changes are yours");
+            } else
+            {
+                print("Haiyaaa... All those year I raised you only for you to fail at reading your shopping list");
+            }
+        }
     }
 }

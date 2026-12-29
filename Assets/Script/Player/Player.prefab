@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1512364275820783252}
   - component: {fileID: 5911282383477040291}
   - component: {fileID: 5733277490851422063}
+  - component: {fileID: 8803937167271241825}
   m_Layer: 7
   m_Name: HandL
   m_TagString: Untagged
@@ -126,8 +127,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VendorAction
   aio: {fileID: 9079221885064888263}
-  show: {fileID: 0}
-  shop: {fileID: 0}
+--- !u!114 &8803937167271241825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 439184027760109011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9ea69bf078f97d4bb42fb38ee9a750d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VendorAction
+  aio: {fileID: 9079221885064888263}
 --- !u!1 &702419571774010609
 GameObject:
   m_ObjectHideFlags: 0
@@ -253,6 +265,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 745ef0d0956c3024ca46b95aa353b7a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VendorLoader
+  aio: {fileID: 9079221885064888263}
 --- !u!1 &1545190562094436244
 GameObject:
   m_ObjectHideFlags: 0
@@ -379,7 +392,7 @@ GameObject:
   - component: {fileID: 7846858148247035187}
   m_Layer: 0
   m_Name: PlayerCam
-  m_TagString: Untagged
+  m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -682,7 +695,6 @@ GameObject:
   - component: {fileID: 8525974687724818179}
   - component: {fileID: 5465746594166181626}
   - component: {fileID: 8053645510303635957}
-  - component: {fileID: 604037060730096089}
   - component: {fileID: 7974631796292925327}
   - component: {fileID: 1130794850003255298}
   - component: {fileID: 2621121744375580035}
@@ -836,6 +848,8 @@ MonoBehaviour:
   inventory: []
   current: 0
   previous: 0
+  moveSpeed: 5
+  sprintSpeed: 9
 --- !u!114 &8053645510303635957
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -851,7 +865,6 @@ MonoBehaviour:
   head: {fileID: 5337197041813011049}
   spin: {fileID: 1296791975797915658}
   aio: {fileID: 9079221885064888263}
-  mother: {fileID: 0}
   x: 0
   y: 0
   z: 0
@@ -862,20 +875,6 @@ MonoBehaviour:
   greeting: 0
   shopping: 0
   lockVendor: 0
---- !u!114 &604037060730096089
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7189472408979006857}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 34237dbeb60cad242b51b2950837dbf3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttributes
-  moveSpeed: 5
-  sprintSpeed: 9
 --- !u!114 &7974631796292925327
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -941,12 +940,15 @@ MonoBehaviour:
   who: {fileID: 5465746594166181626}
   doWhat: {fileID: 8053645510303635957}
   feel: {fileID: 1130794850003255298}
-  numbers: {fileID: 604037060730096089}
   cam: {fileID: 3784087492725517329}
-  loader: {fileID: 425085674018116590}
-  work: {fileID: 5733277490851422063}
+  loader: {fileID: 0}
+  yap: {fileID: 5733277490851422063}
+  work: {fileID: 8803937167271241825}
   uiControl: {fileID: 0}
   bag: {fileID: 2621121744375580035}
+  control: {fileID: 0}
+  shop: {fileID: 0}
+  mother: {fileID: 0}
 --- !u!1 &7646291047233678731
 GameObject:
   m_ObjectHideFlags: 0
