@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 public class PlayerAction : MonoBehaviour
@@ -14,10 +13,9 @@ public class PlayerAction : MonoBehaviour
     public Transform spin;
 
     public PlayerAIO aio;
-    public Mother mother;
     private float moveSpeed;
-    private float walkSpeed => aio.numbers.moveSpeed;
-    private float sprintSpeed => aio.numbers.sprintSpeed;
+    private float walkSpeed => aio.who.moveSpeed;
+    private float sprintSpeed => aio.who.sprintSpeed;
 
     public void sprintTog()
     {
@@ -107,14 +105,14 @@ public class PlayerAction : MonoBehaviour
 
         if (aio.feel.mother != null)
         {
-            if(mother.questGive)
+            if(aio.mother.questGive)
             {
                 print("mother");
                 aio.feel.mother.generateShoppingList();
-                mother.questGive = false;
+                aio.mother.questGive = false;
             } else
             {
-                if(mother.CrossCheckShopList())
+                if(aio.mother.CrossCheckShopList())
                 {
                     print("Good job little one, the changes are yours");
                 } else
@@ -132,7 +130,7 @@ public class PlayerAction : MonoBehaviour
             {
                 interacting = true;
                 aio.uiControl.OpenShop();
-                StartCoroutine(openShop());
+                aio.work.openShop();
             }
         }
     }
@@ -143,87 +141,12 @@ public class PlayerAction : MonoBehaviour
         aio.uiControl.FinishDialogue();
     }
 
-    IEnumerator openShop()
-    {
-        yield return null;
-
-        greeting = true;
-        string dialogue = aio.work.vendorChat();
-        float waitTime = Mathf.Clamp(dialogue.Length * 0.025f, 2f, 8f);
-
-        float timer = 0f;
-        while (timer < waitTime + 1f && greeting)
-        {
-            timer += Time.deltaTime;
-            yield return null;
-        }
-
-        aio.work.vendorSell();
-        greeting = false;
-        StartAmbience();
-        aio.uiControl.goodsPanel.SetActive(true);
-        shopping = true;
-    }
-    
-    IEnumerator ambientLoop()
-    {   
-        yield return new WaitForSeconds(4f);
-
-        while(shopping)
-        {
-            string dialogue = aio.work.vendorChatAmbience();
-
-            if (dialogue != "")
-            {
-                float waitTime = Mathf.Clamp(dialogue.Length*0.025f, 2f, 8f);
-                float randomWait = Random.Range(3f, 8f);
-
-                yield return new WaitForSeconds(waitTime + randomWait);
-            } else
-            {
-                yield break;
-            }   
-        }
-    }
-
-    Coroutine ambienceRoutine;
-    public void StartAmbience()
-    {
-        ambienceRoutine = StartCoroutine(ambientLoop());
-    }
-    public void StopAmbience()
-    {
-        if (ambienceRoutine != null)
-        {
-            StopCoroutine(ambienceRoutine);
-            ambienceRoutine = null;
-        }
-    }
-
     public void quit()
     {
-        StopAmbience();
-        interacting = false;
-        shopping = false;
-        aio.uiControl.goodsPanel.SetActive(false);
-        aio.uiControl.selectedGoods.SetActive(false);
-
-        StartCoroutine(goodbyes());
+        aio.work.quit();
     }
 
     [ReadOnly] public bool lockVendor = false;
-    IEnumerator goodbyes()
-    {
-        lockVendor = true;
-
-        string dialogue = aio.work.vendorChatGoodbye();
-        float waitTime = Mathf.Clamp(dialogue.Length * 0.025f, 2f, 8f);
-
-        yield return new WaitForSeconds(waitTime + 1);
-        
-        lockVendor = false;
-        aio.uiControl.QuitShop();
-    }
 
     void Update()
     {

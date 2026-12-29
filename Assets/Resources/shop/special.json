@@ -1,0 +1,47 @@
+{
+    "vendorType": "special",
+    "goods" : [
+        {
+            "name": "TCT's Soul",
+            "price" : 1,
+            "haggleDifficulty" : 14,
+            "pirateDifficulty" : 5
+        },
+        {
+            "name": "Vlinh's Titanfall account",
+            "price" : 1,
+            "haggleDifficulty" : 1,
+            "pirateDifficulty" : 1
+        },
+        {
+            "name": "Lanong's left arm",
+            "price" : 999,
+            "haggleDifficulty" : 6,
+            "pirateDifficulty" : 0
+        },
+        {
+            "name": "Fresh",
+            "price" : 0,
+            "haggleDifficulty" : 0,
+            "pirateDifficulty" : 0
+        },
+        {
+            "name": "Nam's Frisbee",
+            "price" : 50,
+            "haggleDifficulty" : 8,
+            "pirateDifficulty" : 7
+        },
+        {
+            "name": "Ninnko's Wacom",
+            "price" : 150,
+            "haggleDifficulty" : 19,
+            "pirateDifficulty" : 0
+        },
+        {
+            "name": "Farting Bowser",
+            "price" : 99999,
+            "haggleDifficulty" : 0,
+            "pirateDifficulty" : 19
+        }
+    ]
+}

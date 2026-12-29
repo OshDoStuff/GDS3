@@ -28,16 +28,16 @@ public class UIControls : MonoBehaviour
         panel.SetActive(false);
     }
 
-    public TMP_Text vendorNameText;
+    public TMP_Text npcNameText;
 
     public void SetVendorName(string name)
     {
-        vendorNameText.text = name;
+        npcNameText.text = name;
     }
 
     [ReadOnly] public bool typing = false;
 
-    public TMP_Text vendorDialogueText;
+    public TMP_Text npcDialogueText;
 
     public void SetDialogues(string dialogue)
     {
@@ -49,19 +49,19 @@ public class UIControls : MonoBehaviour
     {
         typing = true;
 
-        vendorDialogueText.text = dialogue;
-        vendorDialogueText.maxVisibleCharacters = 0;
+        npcDialogueText.text = dialogue;
+        npcDialogueText.maxVisibleCharacters = 0;
 
         for (int i = 0; i < dialogue.Length; i++)
         {
             if (!typing) break;
 
-            vendorDialogueText.maxVisibleCharacters = i+1;
+            npcDialogueText.maxVisibleCharacters = i+1;
             yield return new WaitForSeconds(0.025f);
         }
 
-        vendorDialogueText.maxVisibleCharacters = 
-            vendorDialogueText.textInfo.characterCount;
+        npcDialogueText.maxVisibleCharacters = 
+            npcDialogueText.textInfo.characterCount;
 
         typing = false;
     }
@@ -71,8 +71,8 @@ public class UIControls : MonoBehaviour
         if (typing)
         {
             typing = false;
-            vendorDialogueText.maxVisibleCharacters =
-                vendorDialogueText.textInfo.characterCount;
+            npcDialogueText.maxVisibleCharacters =
+                npcDialogueText.textInfo.characterCount;
         }
     }
 }

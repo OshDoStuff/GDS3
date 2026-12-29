@@ -1,4 +1,4 @@
-//work
+//NPC-work
 [System.Serializable]
 public class VendorData
 {
@@ -15,7 +15,7 @@ public class Goods
     public int pirateDifficulty;
 }
 
-//talk
+//Vendor-talk
 [System.Serializable]
 public class Speech
 {
@@ -35,4 +35,35 @@ public class Chats
     public string[] pirateSucceed;
     public string[] pirateFailed;
     public string[] goodbyes;
+}
+
+//Inventory
+[System.Serializable]
+public class InventoryItem
+{
+    public string itemName;
+    public Goods goods;
+    public int quantity;
+
+    public InventoryItem(Goods goods)
+    {
+        this.goods = goods;
+        itemName = goods.name;
+        quantity = 1;
+    }
+}
+
+//Mother
+[System.Serializable]
+public class ShoppingList
+{
+    public string itemName;
+    public int quantity;
+    public float price;
+}
+
+[System.Serializable]
+public class MotherSpeech
+{
+    
 }

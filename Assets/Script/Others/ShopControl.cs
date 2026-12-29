@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class ShopControl : MonoBehaviour
 {
-    public UIControls controls;
+    public PlayerAIO aio;
     public GameObject goodsEntryPrefab;
     public Transform goodsList;
     
@@ -29,14 +29,11 @@ public class ShopControl : MonoBehaviour
             itemText.text = goods.name;
         }
     }
-
-    public VendorAction whodowhat;
-    public PlayerAction who;
+    
     public TMP_Text selectedGoodsName;
     public TMP_Text selectedGoodsPrice; 
     public GameObject haggleDescription;
     public GameObject pirateDescription;
-    public Player inventory;
     private float currentPrice;
     private int negotiationAttempts;
     private int maxNegotiationAttempts;
@@ -48,8 +45,8 @@ public class ShopControl : MonoBehaviour
         negotiationAttempts = 0;
         maxNegotiationAttempts = Random.Range(1, 4);
 
-        controls.goodsPanel.SetActive(false);
-        controls.selectedGoods.SetActive(true);
+        aio.uiControl.goodsPanel.SetActive(false);
+        aio.uiControl.selectedGoods.SetActive(true);
 
         if(haggledPrice.TryGetValue(selectedGoods, out float savedPrice))
         {currentPrice = savedPrice;} else {currentPrice = selectedGoods.price;}
@@ -76,11 +73,11 @@ public class ShopControl : MonoBehaviour
     {   
         float boughtFor = currentPrice;
         
-        inventory.AddItem(selectedGoods);
+        aio.who.AddItem(selectedGoods);
         currentPrice = selectedGoods.price;
         haggledPrice.Clear();
         priceUpdate();
-        string dialogue = whodowhat.vendorChatThankyou();
+        string dialogue = aio.yap.vendorChatThankyou();
             if (pauseRoutine != null)
             {
                 StopCoroutine(pauseRoutine);
@@ -90,7 +87,6 @@ public class ShopControl : MonoBehaviour
     }
 
 //---Haggle---
-
     public List<Goods> haggledGoods = new List<Goods>();
     public void HaggleGoods()
     {
@@ -115,7 +111,7 @@ public class ShopControl : MonoBehaviour
         {
             vendorDiscount();
             haggleDescription.GetComponent<Button>().interactable = false;
-            string dialogue = whodowhat.vendorChatHaggleSuccess();
+            string dialogue = aio.yap.vendorChatHaggleSuccess();
             if (pauseRoutine != null)
             {
                 StopCoroutine(pauseRoutine);
@@ -125,7 +121,7 @@ public class ShopControl : MonoBehaviour
         } else 
         {   
             vendorRaise();
-            string dialogue = whodowhat.vendorChatHaggleFailed();
+            string dialogue = aio.yap.vendorChatHaggleFailed();
             if (pauseRoutine != null)
             {
                 StopCoroutine(pauseRoutine);
@@ -183,7 +179,7 @@ public class ShopControl : MonoBehaviour
         if (success) 
         {   
             goodsPirated();
-            string dialogue = whodowhat.vendorChatPirateSuccess();
+            string dialogue = aio.yap.vendorChatPirateSuccess();
             if (pauseRoutine != null)
             {
                 StopCoroutine(pauseRoutine);
@@ -193,7 +189,7 @@ public class ShopControl : MonoBehaviour
         } else 
         {
             pirateCaught();
-            string dialogue = whodowhat.vendorChatPirateFailed();
+            string dialogue = aio.yap.vendorChatPirateFailed();
             if (pauseRoutine != null)
             {
                 StopCoroutine(pauseRoutine);
@@ -228,17 +224,17 @@ public class ShopControl : MonoBehaviour
     Coroutine pauseRoutine;
     IEnumerator PauseAmbience(string dialogue)
     {
-        who.StopAmbience();
+        aio.work.StopAmbience();
         float waitTime = dialogue.Length*0.025f;
         yield return new WaitForSeconds(waitTime + 0.5f);
-        who.StartAmbience();
+        aio.work.StartAmbience();
     }
 
 //---Back---
     public void BacktoBrowse()
     {
-        controls.goodsPanel.SetActive(true);
-        controls.selectedGoods.SetActive(false);
+        aio.uiControl.goodsPanel.SetActive(true);
+        aio.uiControl.selectedGoods.SetActive(false);
     }
 
     public void priceUpdate()

@@ -5,7 +5,6 @@ public class PlayerSensor : MonoBehaviour
     public Transform head;
 
     [Header("Sense NPC")]
-
     public Nametag currentTarget;
     public LayerMask npc;
     private float interactRange = 2f;

@@ -22,7 +22,6 @@ public class Player : MonoBehaviour
     }
 
     //-State-
-
     public enum playerMoveMode
     {
         Walk,
@@ -31,4 +30,8 @@ public class Player : MonoBehaviour
     [Header("MoveTog")]
     [ReadOnly] public playerMoveMode current = playerMoveMode.Walk;
     [ReadOnly] public playerMoveMode previous;
+
+    //Attribute
+    [ReadOnly]public float moveSpeed = 5f;
+    [ReadOnly]public float sprintSpeed = 9f;
 }

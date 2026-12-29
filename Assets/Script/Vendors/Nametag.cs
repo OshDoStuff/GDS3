@@ -5,15 +5,18 @@ using UnityEngine;
 public class Nametag : MonoBehaviour
 {
     public TMP_Text nameText;
-    public Transform playerCamera;
-    public VendorLoader data;
-    public PlayerSensor sense;
+    private Transform playerCamera;
+    private JsonLoader data;
     Vendor who;
     string vendorName;
 
     void Start()
     {
         who = GetComponentInParent<Vendor>();
+
+        playerCamera = Camera.main.transform;
+        data = FindFirstObjectByType<JsonLoader>();
+
         string job = GetVendorJob();
         if(job != "No")
         {

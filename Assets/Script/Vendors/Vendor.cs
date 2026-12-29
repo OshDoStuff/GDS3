@@ -14,4 +14,11 @@ public class Vendor : MonoBehaviour
     public bool DrinkSeller;
 
     public bool Special;
+
+    //-Auto Nametag-
+    public GameObject nametag;
+    void Start()
+    {
+        GameObject tag = Instantiate(nametag, transform);
+    }
 }

@@ -1,8 +1,5 @@
-using System.Security.Cryptography;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
 
 public class PlayerCam : MonoBehaviour
 {

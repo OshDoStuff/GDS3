@@ -4,32 +4,15 @@ using UnityEngine;
 public class Mother : MonoBehaviour
 {
     public bool questGive = true;
-    public Player player;
-    public ShoppingListControl control;
+    public PlayerAIO aio;
 
     public List<ShoppingList> shoppinglist = new List<ShoppingList>();
-    private List<Goods> availableGoods = new List<Goods>();
-
-    public void loadAllGoods ()
-    {
-        availableGoods.Clear();
-        TextAsset[] shopFiles = Resources.LoadAll<TextAsset>("shop");
-
-        foreach (TextAsset file in shopFiles)
-        {
-            VendorData vendor = JsonUtility.FromJson<VendorData>(file.text);
-
-            foreach (Goods goods in vendor.goods)
-            {
-                availableGoods.Add(goods);
-            }
-        }
-    }
-
+    [ReadOnly] public List<Goods> availableGoods = new List<Goods>();
+    
     public void generateShoppingList()
     {
         shoppinglist.Clear();
-        loadAllGoods();
+        aio.loader.loadAllGoods();
 
         if (availableGoods.Count == 0)
         {
@@ -60,7 +43,7 @@ public class Mother : MonoBehaviour
             }
         }
 
-        control.UpdateShoppingList();
+        aio.control.UpdateShoppingList();
     }
 
     public float CostCalculate()
@@ -79,7 +62,7 @@ public class Mother : MonoBehaviour
     {
         foreach (ShoppingList requested in shoppinglist)
         {
-            InventoryItem owned = player.inventory.Find(
+            InventoryItem owned = aio.who.inventory.Find(
                 item => item.goods.name == requested.itemName);
 
             if(owned == null || owned.quantity < requested.quantity)

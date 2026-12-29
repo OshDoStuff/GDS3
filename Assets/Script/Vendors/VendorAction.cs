@@ -1,156 +1,92 @@
+using System.Collections;
 using UnityEngine;
 
 public class VendorAction : MonoBehaviour
 {
     public PlayerAIO aio;
-    public UIControls show;
-    public ShopControl shop;
-
-    //-Yap-
-    public string vendorChat()
-    {
-        Speech speech = aio.loader.LoadVendorChat(aio.feel.jobs);
-        show.SetVendorName(speech.vendorName);
-
-        if( speech != null && speech.chats != null &&
-            speech.chats.greetings != null &&
-            speech.chats.greetings.Length > 0)
-        {
-            int index = Random.Range(0, speech.chats.greetings.Length);
-
-            string dialogue = speech.chats.greetings[index];
-
-            show.SetDialogues(dialogue);
-            return dialogue;
-        }
-        return "";
-    }
-    public string vendorChatAmbience()
-    {
-        Speech speech = aio.loader.LoadVendorChat(aio.feel.jobs);
-        show.SetVendorName(speech.vendorName);
     
-        if( speech != null && speech.chats != null &&
-            speech.chats.ambience != null &&
-            speech.chats.ambience.Length > 0)
-        {
-            int index = Random.Range(0, speech.chats.ambience.Length);
-            string ambience = speech.chats.ambience[index];
-
-            show.SetDialogues(ambience);
-            return ambience;
-        }
-        return "";
-    }
-    public string vendorChatThankyou()
+    public void openShop()
     {
-        Speech speech = aio.loader.LoadVendorChat(aio.feel.jobs);
-        show.SetVendorName(speech.vendorName);
-
-        if (speech != null && speech.chats != null &&
-            speech.chats.thankYou != null &&
-            speech.chats.thankYou.Length > 0)
-        {
-            int index = Random.Range(0, speech.chats.thankYou.Length);
-            string thankYou = speech.chats.thankYou[index];
-
-            show.SetDialogues(thankYou);
-            return thankYou;
-        }
-        return "";
+        StartCoroutine(shop());
     }
-    public string vendorChatGoodbye()
+
+    IEnumerator shop()
     {
-        Speech speech = aio.loader.LoadVendorChat(aio.feel.jobs);
-        show.SetVendorName(speech.vendorName);
+        yield return null;
 
-        if (speech != null && speech.chats != null &&
-            speech.chats.goodbyes != null &&
-            speech.chats.goodbyes.Length > 0)
+        aio.doWhat.greeting = true;
+        string dialogue = aio.yap.vendorChat();
+        float waitTime = Mathf.Clamp(dialogue.Length * 0.025f, 2f, 8f);
+
+        float timer = 0f;
+        while (timer < waitTime + 1f && aio.doWhat.greeting)
         {
-            int index = Random.Range(0, speech.chats.goodbyes.Length);
-            string goodbyes = speech.chats.goodbyes[index];
-
-            show.SetDialogues(goodbyes);
-            return goodbyes;
+            timer += Time.deltaTime;
+            yield return null;
         }
-        return "";
+
+        aio.yap.vendorSell();
+        aio.doWhat.greeting = false;
+        StartAmbience();
+        aio.uiControl.goodsPanel.SetActive(true);
+        aio.doWhat.shopping = true;
     }
-    public void vendorSell()
-    {
-        VendorData vendor = aio.loader.LoadVendorWork(aio.feel.jobs);
-        Speech speech = aio.loader.LoadVendorChat(aio.feel.jobs);
-        show.SetVendorName(speech.vendorName);
-    
-        if(vendor != null && speech != null)
+    IEnumerator ambientLoop()
+    {   
+        yield return new WaitForSeconds(4f);
+
+        while(aio.doWhat.shopping)
         {
-            shop.Stock(vendor);
+            string dialogue = aio.yap.vendorChatAmbience();
+
+            if (dialogue != "")
+            {
+                float waitTime = Mathf.Clamp(dialogue.Length*0.025f, 2f, 8f);
+                float randomWait = Random.Range(3f, 8f);
+
+                yield return new WaitForSeconds(waitTime + randomWait);
+            } else
+            {
+                yield break;
+            }   
         }
     }
-    public string vendorChatHaggleSuccess()
-    {
-        Speech speech = aio.loader.LoadVendorChat(aio.feel.jobs);
-    
-        if (speech != null && speech.chats != null &&
-            speech.chats.haggleSucceed != null &&
-            speech.chats.haggleSucceed.Length > 0)
-        {
-            int index = Random.Range(0, speech.chats.haggleSucceed.Length);
-            string dialogue = speech.chats.haggleSucceed[index];
-    
-            show.SetDialogues(dialogue);
-            return dialogue;
-        }
-        return "";
-    }
-    public string vendorChatHaggleFailed()
-    {
-        Speech speech = aio.loader.LoadVendorChat(aio.feel.jobs);
-    
-        if (speech != null && speech.chats != null &&
-            speech.chats.haggleFailed != null &&
-            speech.chats.haggleFailed.Length > 0)
-        {
-            int index = Random.Range(0, speech.chats.haggleFailed.Length);
-            string dialogue = speech.chats.haggleFailed[index];
-    
-            show.SetDialogues(dialogue);
-            return dialogue;
-        }
-        return "";
-    }
-    public string vendorChatPirateSuccess()
-    {
-        Speech speech = aio.loader.LoadVendorChat(aio.feel.jobs);
-    
-        if (speech != null && speech.chats != null &&
-            speech.chats.pirateSucceed != null &&
-            speech.chats.pirateSucceed.Length > 0)
-        {
-            int index = Random.Range(0, speech.chats.pirateSucceed.Length);
-            string dialogue = speech.chats.pirateSucceed[index];
-    
-            show.SetDialogues(dialogue);
-            return dialogue;
-        }
-        return "";
-    }
-    public string vendorChatPirateFailed()
-    {
-        Speech speech = aio.loader.LoadVendorChat(aio.feel.jobs);
-    
-        if (speech != null && speech.chats != null &&
-            speech.chats.pirateFailed != null &&
-            speech.chats.pirateFailed.Length > 0)
-        {
-            int index = Random.Range(0, speech.chats.pirateFailed.Length);
-            string dialogue = speech.chats.pirateFailed[index];
-    
-            show.SetDialogues(dialogue);
-            return dialogue;
-        }
-        return "";
-    }
-    //-Act-
 
+    Coroutine ambienceRoutine;
+    public void StartAmbience()
+    {
+        ambienceRoutine = StartCoroutine(ambientLoop());
+    }
+    public void StopAmbience()
+    {
+        if (ambienceRoutine != null)
+        {
+            StopCoroutine(ambienceRoutine);
+            ambienceRoutine = null;
+        }
+    }
+
+    public void quit()
+    {
+        StopAmbience();
+        aio.doWhat.interacting = false;
+        aio.doWhat.shopping = false;
+        aio.uiControl.goodsPanel.SetActive(false);
+        aio.uiControl.selectedGoods.SetActive(false);
+
+        StartCoroutine(goodbyes());
+    }
+
+    IEnumerator goodbyes()
+    {
+        aio.doWhat.lockVendor = true;
+
+        string dialogue = aio.yap.vendorChatGoodbye();
+        float waitTime = Mathf.Clamp(dialogue.Length * 0.025f, 2f, 8f);
+
+        yield return new WaitForSeconds(waitTime + 1);
+        
+        aio.doWhat.lockVendor = false;
+        aio.uiControl.QuitShop();
+    }
 }

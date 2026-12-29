@@ -1,0 +1,37 @@
+{
+    "vendorType" : "Special",
+    "vendorName" : "Osh",
+    "chats" : {
+        "greetings" : [
+            "Sup motherfuckers, you didnt appreciate my witchcraft, so I took some of your body parts to put on sale.",
+            "Hmph, finally arrive to buy back your stuffs."
+        ],
+        "ambience" : [
+            "*Yawns*... Quickly, if you're gonna window shop, just go somewhere else.",
+            "Surely you're not taking inventory to report me to the IRS."
+        ],
+        "thankYou" : [
+            "Thank you for your patronate.",
+            "Back to you it goes."
+        ],
+        "haggleSucceed" : [
+            "Tch fine... I'll get you a better deal.",
+            "Seriously? I think I've offered a pretty good deal, but I digress."
+        ],
+        "haggleFailed" : [
+            "Nah gang, cant decrease no more. One need to actually make a living out of this.",
+            "What, trying to undercut me now?"
+        ],
+        "pirateSucceed" : [
+            "Hm. Must've been the wind."
+        ],
+        "pirateFailed" : [
+            "Oh no you dont.",
+            "Scram."
+        ],
+        "goodbyes" : [ 
+            "Come again, if you can find your way back that is.",
+            "Go, it will be your fault if I get caught by the cops."
+        ]
+    }
+}

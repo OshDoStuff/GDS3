@@ -1,7 +1,9 @@
 using UnityEngine;
 
-public class VendorLoader : MonoBehaviour
+public class JsonLoader : MonoBehaviour
 {   
+    public PlayerAIO aio;
+
     public VendorData LoadVendorWork(string jobs)
     {
         TextAsset jsonFile = Resources.Load<TextAsset>("shop/" + jobs);
@@ -25,5 +27,21 @@ public class VendorLoader : MonoBehaviour
         }
         
         return JsonUtility.FromJson<Speech>(jsonFile.text);
+    }
+
+    public void loadAllGoods ()
+    {
+    
+        TextAsset[] shopFiles = Resources.LoadAll<TextAsset>("shop");
+
+        foreach (TextAsset file in shopFiles)
+        {
+            VendorData vendor = JsonUtility.FromJson<VendorData>(file.text);
+
+            foreach (Goods goods in vendor.goods)
+            {
+                aio.mother.availableGoods.Add(goods);
+            }
+        }
     }
 }
